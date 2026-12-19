@@ -736,7 +736,7 @@ const signT = tex(1024, 280, (c, w, h) => {
   c.fillStyle = '#060508'; c.fillRect(0, 0, w, h);
   c.strokeStyle = '#c9a7e8'; c.lineWidth = 6; c.strokeRect(10, 10, w - 20, h - 20);
   if (logoImg) { const lh = h - 36, lw = lh * 556 / 428; c.drawImage(logoImg, 200, 92, 556, 428, (w - lw) / 2, 18, lw, lh); }
-  else { c.fillStyle = '#fff8ee'; c.font = '700 120px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('JUNIVERSE', w / 2, h / 2); }
+  else { c.fillStyle = '#fff8ee'; c.font = '700 120px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Juniverse', w / 2, h / 2); }
   const st = (x, y, r, col) => { c.fillStyle = col; c.beginPath(); for (let i = 0; i < 8; i++) { const a = i * PI / 4, q = i % 2 ? r * .28 : r; c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } c.fill(); };
   for (const [x, y, r, col] of [[90, 80, 26, '#ffe08a'], [150, 190, 16, '#f6b9cc'], [230, 110, 12, '#bfe8d5'], [w - 90, 80, 26, '#ffe08a'], [w - 150, 190, 16, '#f6b9cc'], [w - 230, 110, 12, '#bfe8d5']]) st(x, y, r, col);
 });

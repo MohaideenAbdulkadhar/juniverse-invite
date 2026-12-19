@@ -33,7 +33,8 @@ button:disabled{opacity:.5}
 </main>
 <script>
 // The private key sits after the # in the link, so it never reaches server logs: /duas.html#your-key
-const key = decodeURIComponent(location.hash.slice(1)), info = document.getElementById('info'), list = document.getElementById('list');
+let key = location.hash.slice(1); try { key = decodeURIComponent(key); } catch {} // a key with a stray % is used as typed
+const info = document.getElementById('info'), list = document.getElementById('list');
 const api = (q, o) => fetch('/api/duas?' + q, {cache: 'no-store', ...o, headers: {'x-key': key}});
 const count = () => { const n = list.children.length; info.textContent = n ? `${n} dua${n > 1 ? 's' : ''}, newest first` : 'No duas yet. They will appear here as guests send them.'; };
 const make = (tag, text) => Object.assign(document.createElement(tag), {textContent: text, dir: 'auto'}); // text only, never HTML

@@ -42,7 +42,7 @@ Until this is done, a dua stays on the guest's own phone, and they are offered W
 
 1. In the Vercel project, go to **Storage → Create Database → Upstash for Redis**. Pick the free plan and connect it to this project.
    - An existing Upstash store works too. Every key this site writes starts with `juniverse:`, so it never mixes with another site's duas.
-2. Go to **Settings → Environment Variables** and add `ADMIN_KEY` with a long random value. Never put that value in this repo.
+2. Go to **Settings → Environment Variables** and add `ADMIN_KEY` with a long random value made of letters and digits only. Never put that value in this repo.
 3. Go to **Deployments → ⋯ → Redeploy**. New variables only apply to new deployments.
 
 Every guest then sees every dua. The owners' private page, with a Delete button on each dua, is `https://your-site.vercel.app/duas.html#ADMIN_KEY-value`.

@@ -33,7 +33,8 @@ module.exports = async (req, res) => {
       if (!name || !text) return res.status(400).json({error: 'Name and dua are both needed'});
       // many guests share one mobile or hall Wi-Fi address, so the limit is generous
       const rl = K + 'rate:' + String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim();
-      const [hits, , total] = await redis(['INCR', rl], ['EXPIRE', rl, 600], ['HLEN', LIST]);
+      // a fixed ten-minute window from the address's first dua: retries while blocked must not push it back
+      const [, hits, total] = await redis(['SET', rl, 0, 'EX', 600, 'NX'], ['INCR', rl], ['HLEN', LIST]);
       if (hits > 30 || total >= 3000) return res.status(429).json({error: 'Too many duas just now'});
       const id = randomUUID(), dua = {name, text, t: Date.now()};
       await redis(['HSET', LIST, id, JSON.stringify(dua)]);

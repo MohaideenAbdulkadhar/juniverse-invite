@@ -2,10 +2,13 @@
 const test = require('node:test'), assert = require('node:assert');
 const handler = require('../api/duas.js');
 const KEY = 'a-long-private-key';
-let hash, counts;
-const run = ([c, k, a, v]) => ({
+let hash, counts, ttl, clock; // clock: fake milliseconds, so key expiry can be tested
+const live = k => { if (ttl[k] != null && clock >= ttl[k]) { delete counts[k]; delete ttl[k]; } };
+const run = ([c, k, a, v, w, x]) => (live(k), {
   HSET: () => (hash.set(a, v), 1), HLEN: () => hash.size, HDEL: () => +hash.delete(a),
-  HGETALL: () => [...hash].flat(), INCR: () => (counts[k] = (counts[k] || 0) + 1), EXPIRE: () => 1
+  HGETALL: () => [...hash].flat(), INCR: () => (counts[k] = (counts[k] || 0) + 1),
+  EXPIRE: () => (ttl[k] = clock + a * 1000, 1),
+  SET: () => counts[k] != null && x === 'NX' ? null : (counts[k] = +a, ttl[k] = clock + w * 1000, 'OK')
 }[c]());
 global.fetch = async (url, o) => {
   assert.equal(url, 'https://redis.test/pipeline'); assert.equal(o.headers.Authorization, 'Bearer tok');
@@ -15,7 +18,7 @@ const call = async (method, {body, query = {}, headers = {}} = {}) => {
   const res = {headers: {}, setHeader(k, v) { this.headers[k] = v; }, status(c) { this.code = c; return this; }, json(d) { this.data = d; return this; }};
   await handler({method, body, query, headers}, res); return res;
 };
-test.beforeEach(() => { hash = new Map(); counts = {}; Object.assign(process.env, {KV_REST_API_URL: 'https://redis.test', KV_REST_API_TOKEN: 'tok', ADMIN_KEY: KEY}); });
+test.beforeEach(() => { hash = new Map(); counts = {}; ttl = {}; clock = 0; Object.assign(process.env, {KV_REST_API_URL: 'https://redis.test', KV_REST_API_TOKEN: 'tok', ADMIN_KEY: KEY}); });
 
 test('a dua is saved with its name and read back, newest first', async () => {
   assert.equal((await call('POST', {body: {name: ' Aisha ', text: 'Barakallahu\n lakuma'}})).code, 201);
@@ -64,4 +67,11 @@ test('every Redis key is under juniverse:', async () => {
   } finally { global.fetch = real; }
   assert.ok(keys.length > 0);
   assert.deepEqual(keys.filter(k => !k.startsWith('juniverse:')), []);
+});
+
+test('a busy address is let back in ten minutes after its first dua, however often it retries', async () => {
+  const post = () => call('POST', {body: {name: 'A', text: 'B'}, headers: {'x-forwarded-for': '5.5.5.5'}});
+  for (let i = 0; i < 30; i++) assert.equal((await post()).code, 201);
+  clock = 9 * 60e3; assert.equal((await post()).code, 429); // still inside the window
+  clock = 10.5 * 60e3; assert.equal((await post()).code, 201); // the window opened at 0 and has closed
 });
