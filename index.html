@@ -1333,8 +1333,8 @@ const KEYS = [
   [6.3,  [0, 3.3, 8],     [0, 3.4, -20]], // backing out through the open doors, the shop still in view
   [6.8,  [0, 7, 30],      [0, 10, 0]],
   [7.4,  [0, 9, 34],      [0, 13, 0]],    // the pin over the roof
-  [7.95, [0, 2.4, 19],    [0, 4.4, 6]],   // the dua balloons, from below, above the form
-  [8.9,  [0, 2.3, 18],    [0, 4.5, 6]],
+  [7.95, [0, 2.4, 19],    [0, 4.4, 6], -5], // the dua balloons from below: above the form on phones, beside it on wide screens
+  [8.9,  [0, 2.3, 18],    [0, 4.5, 6], -5],
   [9.15, [0, 6, 26],      [0, 8, 0]],
   [9.75, [0, 10, 30],     [0, 60, -40]],  // up with the balloons into the stars
   [10,   [0, 10, 30],     [0, 60, -40]]
@@ -1384,6 +1384,7 @@ renderer.setAnimationLoop(() => {
   if (g < .6 && !S.reduced) want.x += Math.sin(t * .25) * 2;
   if (cam.aspect > 1.1 && wantSh) { tv.subVectors(wantL, want).cross(Y).normalize(); wantL.addScaledVector(tv, wantSh); }
   const tall = cam.aspect < .9;
+  if (cam.aspect > 1.1) { const b = sm(7.7, 7.95, g) * (1 - sm(8.9, 9.1, g)); want.z += 5 * b; } // a short wide screen: step back so the top balloons stay in view
   if (tall) {
     let b = sm(.85, 1.05, g) * (1 - sm(1.85, 2.05, g)); want.z += 13 * b; want.y += 1.4 * b; // the whole shop front on a narrow screen
     b = sm(1.85, 2.05, g) * (1 - sm(2.85, 3.05, g)); want.z += 3.5 * b; want.y += .5 * b; // both ribbon stands in view
@@ -1395,6 +1396,9 @@ renderer.setAnimationLoop(() => {
   const k = snap ? 1 : 1 - Math.exp(-dt * (S.reduced ? 12 : 3.2));
   cam.position.lerp(want, k); look.lerp(wantL, k); cam.lookAt(look);
   skyG.position.copy(cam.position);
+  // inside the shop the walls hide everything outside: skip drawing it (the camera, not g, decides, so a lagging camera never sees a gap)
+  const inside = cam.position.z < -1.2 && Math.abs(cam.position.x) < IW;
+  skyG.visible = cloudMesh.visible = street.visible = !inside;
   clouds.forEach(([c, s], i) => { o3.position.copy(c); o3.quaternion.copy(cam.quaternion); o3.scale.set(s * 1.8, s, 1); o3.updateMatrix(); cloudMesh.setMatrixAt(i, o3.matrix); });
   cloudMesh.instanceMatrix.needsUpdate = true;
 
@@ -1406,7 +1410,7 @@ renderer.setAnimationLoop(() => {
     r.piv.rotation.z = r.a; r.piv.rotation.x = ct >= 0 ? 0 : Math.sin(t * .9) * .05;
   }
   flashMat.opacity = ct >= 0 ? Math.max(0, 1 - ct * 1.8) : 0; flash.scale.setScalar(.6 + Math.max(0, ct) * 3);
-  confMesh.visible = ct >= 0 && g < 4.2;
+  confMesh.visible = ct >= 0 && !inside;
   if (confMesh.visible) confetti(ct);
   const open = ct >= 0 ? sm(.6, 2, ct) : 0;
   for (const [d, s] of doors) d.position.x = s * (dw / 4 + open * (dw / 2 + .05));
