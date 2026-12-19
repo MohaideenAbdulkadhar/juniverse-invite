@@ -96,7 +96,7 @@ Verses are taken verbatim from quran.com (imlaei text, Sahih International trans
 ## Calls Claude made (the owner can overrule any of them)
 
 - Balloons instead of lanterns, to suit a kids' brand.
-- The opening time is a placeholder: 10:00 AM to 1:00 PM, flagged in CONFIG and in chat.
+- The opening time is 10:00 AM to 1:00 PM (confirmed by the owners on 20 December 2026).
 - The owners appear in the order the owner wrote them.
 - The verses and the hadith are listed above.
 - The venue name comes from the map link. The address is left empty.
