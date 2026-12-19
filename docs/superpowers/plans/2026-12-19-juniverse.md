@@ -1,8 +1,8 @@
-# JUniverse Invitation Implementation Plan
+# Juniverse Invitation Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build a scroll-through 3D grand opening invitation for the JUniverse kidswear shop. It runs from a starry sky to the ribbon cutting, through the boutique and the shared duas, to a balloon release.
+**Goal:** Build a scroll-through 3D grand opening invitation for the Juniverse kidswear shop. It runs from a starry sky to the ribbon cutting, through the boutique and the shared duas, to a balloon release.
 
 **Architecture:** One static `index.html`, copied from the Nikah invitation's engine. The engine pieces it keeps:
 - the CONFIG/D fill, chapter rail, `measure`/`tick`/`put` and the `?at=` hook
@@ -33,7 +33,7 @@ On top of that it gets a new 3D world and new copy. `api/duas.js` (Vercel functi
   - 9 `finale` · "Balloons" · 280vh pin
 - **`sky` stays 210vh.** The CSS `animation-range:16.8vh 96.6vh` and `sm(.08, .46, pl(0))` both assume it.
 - **CONFIG:**
-  - `brand: 'JUniverse'`
+  - `brand: 'Juniverse'`
   - `owners: ['B. Mohamed Thanveer', 'B. Mohamed Musthaq']`
   - `start: '2026-12-25T10:00:00+05:30'` and `end: '2026-12-25T13:00:00+05:30'`, both marked placeholder in a comment
   - `venue: 'Juniverse Kidswear'`
@@ -60,7 +60,7 @@ On top of that it gets a new 3D world and new copy. `api/duas.js` (Vercel functi
 2. **A swipe starts on the scratch tag.** Scrolling must still work around it, and the date must reveal itself on scroll-past. Test in Task 2: `?at=6.85`, then `#tag` has class `shown`.
 3. **The dua storage isn't connected yet**, as in a static preview or before the Vercel setup. Then the dua stays on the phone and the WhatsApp button appears. Test in Task 5: on the static server, after submit, `#duaWa` is not hidden.
 4. **A guest types HTML or right-to-left text as their name or dua.** It must show as text only. Test in Task 5: name `<img src=x onerror=alert(1)>`, then no `img` appears inside `#tags` or `#reader`.
-5. **The same Upstash store is connected to both sites.** JUniverse must never read or delete the Nikah duas. Test in Task 1: every key sent to Redis starts with `juniverse:`.
+5. **The same Upstash store is connected to both sites.** Juniverse must never read or delete the Nikah duas. Test in Task 1: every key sent to Redis starts with `juniverse:`.
 
 ---
 
@@ -89,7 +89,7 @@ On top of that it gets a new 3D world and new copy. `api/duas.js` (Vercel functi
 - [ ] **Step 3: Prefix the keys.** In `api/duas.js` use `const K = 'juniverse:'`, with keys `K + 'duas'` and `K + 'rate:' + ip`. Change no other behaviour.
 - [ ] **Step 4: Run the tests and see them pass.** `node --test`. Expected: 6 pass, 0 fail.
 - [ ] **Step 5: Rebrand the owners' page and write the README.**
-  - **`duas.html`:** the title becomes "Duas for JUniverse" and the heading text matches. Same `#key` flow, text-only rendering and Delete confirm.
+  - **`duas.html`:** the title becomes "Duas for Juniverse" and the heading text matches. Same `#key` flow, text-only rendering and Delete confirm.
   - **README:** what the site is, the CONFIG fields, preview, Vercel deploy, "Switch on the shared duas" (Upstash, `ADMIN_KEY`, redeploy, owners' page URL), and personal links (`/#Name` fills the dua name).
 - [ ] **Step 6: Commit** with message "Dua storage under juniverse: keys; owners' page; README".
 
@@ -118,7 +118,7 @@ On top of that it gets a new 3D world and new copy. `api/duas.js` (Vercel functi
   - It opens `http://localhost:8765/` at 390×844 (mobile, touch). It also opens `?at=2.7`, `?at=6.85` and `?at=9.5`.
   - It asserts:
     - The chapter `data-name`s equal the locked list.
-    - `document.title === 'JUniverse Grand Opening'`.
+    - `document.title === 'Juniverse Grand Opening'`.
     - At `?at=2.7`, `S.cut > 0`.
     - At `?at=6.85`, `#tag` has class `shown` and `#count` has 4 cells.
     - At `?at=9.5`, `S.wave > 0`.
@@ -140,17 +140,17 @@ On top of that it gets a new 3D world and new copy. `api/duas.js` (Vercel functi
     - `#tag` holds the date text and a `<canvas id="foil">` (≤ 300×170) on top, painted with lavender foil and "Scratch me ✦".
     - Scratching uses pointer events with `destination-out`. At 45% cleared, add `.shown`.
     - The `#reveal` button adds `.shown`, and so does reaching `pl(6) > .55` or reduced motion.
-    - `.shown` hides the canvas and shows the countdown `#count` (engine `countdown()`) and `#gcal` (engine calendar link, title "JUniverse Grand Opening").
-    - The countdown's end text is "Alhamdulillah, JUniverse is open!"
+    - `.shown` hides the canvas and shows the countdown `#count` (engine `countdown()`) and `#gcal` (engine calendar link, title "Juniverse Grand Opening").
+    - The countdown's end text is "Alhamdulillah, Juniverse is open!"
   - **`visit`.** Venue name, address (hidden while empty) and `#vlinks`: "Open in Google Maps" and "WhatsApp us" (`https://wa.me/919080946789`).
-  - **`duas`.** The engine's form. Lead text: "Write a dua for JUniverse. It floats in front of the shop as a balloon with your name on it. Tap any balloon to read its dua." Button "Release a balloon". WhatsApp fallback "Send it to the owners". Reader title "A dua for JUniverse".
+  - **`duas`.** The engine's form. Lead text: "Write a dua for Juniverse. It floats in front of the shop as a balloon with your name on it. Tap any balloon to read its dua." Button "Release a balloon". WhatsApp fallback "Send it to the owners". Reader title "A dua for Juniverse".
   - **`finale`.** `#releaseAll` "Release the balloons", then `#close` with:
     - the Sahih Muslim 2042 dua (Arabic and English)
     - the logo
     - the tagline
     - "With love, B. Mohamed Thanveer & B. Mohamed Musthaq"
     - a "Back to the start" button
-  - **Remaining copy.** Title "JUniverse Grand Opening", meta description, footer "Made with love for the grand opening of JUniverse."
+  - **Remaining copy.** Title "Juniverse Grand Opening", meta description, footer "Made with love for the grand opening of Juniverse."
 - [ ] **Step 4: Write the `tick()` mapping.**
   - Hero zoom, as in the engine.
   - `S.cut ||= now` when `#snip` is clicked, or when `pl(2) > .55`.

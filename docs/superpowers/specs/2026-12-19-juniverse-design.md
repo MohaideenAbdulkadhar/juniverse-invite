@@ -1,10 +1,10 @@
-# JUniverse grand opening invitation: design
+# Juniverse grand opening invitation: design
 
 Date: 19 December 2026. Agreed in chat: the owner approved the plan by sending the map link and WhatsApp number.
 
 ## Intent
 
-JUniverse is a kidswear brand selling Korean-style and trending kids' clothes. Its shop opens on **Friday, 25 December 2026**. The owners are **B. Mohamed Thanveer** and **B. Mohamed Musthaq**. They want an invitation website to share on WhatsApp with family, friends, community and customers. It should have the same 3D "wow" as the Noor Imran & Samreen Nikah invitation, which they loved, but live in the brand's world. Phones come first.
+Juniverse is a kidswear brand selling Korean-style and trending kids' clothes. Its shop opens on **Friday, 25 December 2026**. The owners are **B. Mohamed Thanveer** and **B. Mohamed Musthaq**. They want an invitation website to share on WhatsApp with family, friends, community and customers. It should have the same 3D "wow" as the Noor Imran & Samreen Nikah invitation, which they loved, but live in the brand's world. Phones come first.
 
 ## Goals
 

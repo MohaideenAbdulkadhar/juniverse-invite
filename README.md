@@ -1,6 +1,6 @@
-# JUniverse — Grand Opening invitation
+# Juniverse — Grand Opening invitation
 
-A scroll-through 3D invitation to the grand opening of JUniverse, a kidswear shop for Korean-style and trending kids' clothes. The journey goes:
+A scroll-through 3D invitation to the grand opening of Juniverse, a kidswear shop for Korean-style and trending kids' clothes. The journey goes:
 - A pastel universe of stars and planets, then the shop front at dusk.
 - The guest cuts the ribbon and the glass doors slide open into a lavender boutique.
 - Verses for a blessed opening, then the two hosts, then a scratch card that reveals the opening day.
