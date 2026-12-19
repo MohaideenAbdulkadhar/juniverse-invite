@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JUniverse Grand Opening</title>
+<meta name="description" content="You are invited to the grand opening of JUniverse, a kidswear boutique of Korean and trending designs, on Friday 25 December 2026.">
+<meta name="claude:search" content="A scroll-through 3D grand opening invitation for JUniverse, a kidswear shop. Guests drift through a pastel universe of stars and planets to a lavender boutique at dusk, cut the ribbon to open its glass doors, walk past arched niches of Korean-style kids clothes, scratch a gift tag to reveal the opening day, leave duas as balloons with their names, and release the balloons into the night sky.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fredoka:wght@500;600&family=Nunito:ital,wght@0,400;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#fff8ee;--soft:#ece1fa;--lav:#c9a7e8;--lav2:#9b6cc3;--orchid:#b16aae;--night:#1b1340;--cream:#f7e3c6;--blush:#f6b9cc;--butter:#ffe08a;--mint:#bfe8d5;--sky:#bcd8f4;--gold:#f3d58f;--panel:rgba(38,24,78,.84);--line:rgba(201,167,232,.55)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:#1b1340 linear-gradient(#140e33,#2b1d5c 30%,#5b3f8f 60%,#1b1340);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;display:block;z-index:0;touch-action:pan-y}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0}
+h2{font-size:clamp(36px,6vw,60px);text-shadow:0 2px 20px rgba(20,8,50,.6)}
+p{margin:0}
+a{color:var(--lav)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--butter);outline-offset:3px}
+
+/* chrome */
+.top{position:fixed;z-index:20;top:max(14px,env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:space-between;pointer-events:none}
+.home{pointer-events:auto;width:48px;height:48px;border:0;border-radius:14px;padding:0;cursor:pointer;background:var(--mark,var(--orchid)) center/cover no-repeat;box-shadow:0 4px 14px rgba(10,4,30,.45)}
+.rail{position:fixed;z-index:20;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px}
+.rail button{width:30px;height:30px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.rail button::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--lav);transition:background .3s,transform .3s}
+.rail button[aria-current=true]::before{background:var(--butter);border-color:var(--butter);transform:scale(1.35)}
+@media(max-width:600px){.rail{display:none}}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:18px;background:#1b1340;transition:opacity 1.2s,visibility 1.2s;text-align:center}
+.ready .loader{opacity:0;visibility:hidden}.ready .dot{animation:none}
+.dots{display:flex;gap:10px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--lav);animation:hop 1.2s ease-in-out infinite}
+.dot:nth-child(2){background:var(--blush);animation-delay:.15s}.dot:nth-child(3){background:var(--butter);animation-delay:.3s}.dot:nth-child(4){background:var(--mint);animation-delay:.45s}
+.loader p{font:600 19px Fredoka,sans-serif;color:var(--soft)}
+@keyframes hop{50%{transform:translateY(-12px)}}
+
+/* logo, keyed out of its black background in the script below */
+.logo{display:block;aspect-ratio:556/428;background:var(--logo) center/contain no-repeat;opacity:0;transition:opacity .6s}
+.keyed .logo{opacity:1}
+.rawlogo .logo{background-color:#000;border-radius:18px;background-size:96%}
+
+/* chapters */
+.ch{position:relative;z-index:1}
+.pin>.stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;align-content:center;text-align:center;padding:76px 22px 40px;gap:14px}
+.flow{display:grid;place-items:center;padding:30vh 16px}
+.shade{text-shadow:0 2px 4px rgba(20,8,50,.5),0 0 28px rgba(20,8,50,.65)}
+.ar{font-family:Amiri,"Noto Naskh Arabic",serif;line-height:1.9;text-wrap:balance}
+.bis{font-size:clamp(28px,5vw,50px);color:var(--cream)}
+.tr{font:italic 500 clamp(16px,2.2vw,21px) Nunito,sans-serif;color:var(--soft)}
+.big{font-size:clamp(40px,8vw,92px);background:linear-gradient(#fff8ee 20%,#e6c9ff 85%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 12px rgba(20,8,50,.55));padding:0 .05em}
+.date{font:600 clamp(17px,2vw,21px) Nunito,sans-serif;color:var(--butter);letter-spacing:.03em}
+.cue{margin-top:16px;min-height:46px;padding:10px 26px;border:0;border-radius:999px;background:linear-gradient(#f2e2ff,#c9a7e8);color:#2a1648;cursor:pointer;font:600 16px Nunito,sans-serif;box-shadow:0 6px 18px rgba(20,8,50,.45);text-shadow:none}
+.cue:hover{filter:brightness(1.06)}
+.hint{font-size:15px;color:var(--soft);max-width:56ch;padding:6px 16px;border-radius:18px;background:rgba(27,19,64,.55)}
+.fade{opacity:calc(var(--a,1));transition:opacity .2s linear}
+.cite{color:var(--butter);font-size:15px}
+
+/* hero: an arched card outlined in little lights, over the night sky */
+#sky .stage{padding:calc(max(14px,env(safe-area-inset-top)) + 62px) 10px max(12px,env(safe-area-inset-bottom));align-content:stretch;grid-template-rows:minmax(0,1fr);overflow:clip}
+.frame{position:relative;width:min(94vw,560px,calc((100svh - 80px) * .6));height:100%;max-height:880px;align-self:center;display:grid;align-content:center;justify-items:center;transform:scale(calc(1 + var(--x) * .7));opacity:calc(1 - var(--x));will-change:transform,opacity}
+/* the card zooms away as one layer: its pixels are never redrawn, and --x does not restyle what is inside it */
+@property --x{syntax:"<number>";inherits:false;initial-value:0}
+/* only the never-ending animations pause while zooming: pausing everything inside restyled the whole card in one go and froze the first swipe */
+.frame.zoom .bead,.frame.zoom .twinkle{animation-play-state:paused!important}.frame.off{visibility:hidden}
+/* where scroll-linked animations exist the zoom follows the finger on its own (same range as the script: 8% to 46% of 210vh) */
+@supports (animation-timeline:scroll()){.frame{animation:away ease-in-out both;animation-timeline:scroll(root);animation-range:16.8vh 96.6vh}}
+@keyframes away{to{transform:scale(1.7);opacity:0}}
+.arch{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.arch .o{fill:url(#af);stroke:var(--lav);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:0}
+.arch .i{fill:none;stroke:var(--cream);stroke-width:.8;stroke-opacity:.55;stroke-dasharray:1}
+.bead{fill:#ffe9b8;filter:drop-shadow(0 0 4px #ffcf7a)}
+.ready .bead{animation:glow 2.4s ease-in-out infinite}
+.bead.b2{animation-delay:-.8s!important}.bead.b3{animation-delay:-1.6s!important}
+@keyframes glow{50%{opacity:.45}}
+.card{position:relative;display:grid;justify-items:center;gap:clamp(4px,1.1svh,12px);padding:clamp(70px,11svh,120px) 24px clamp(48px,7svh,80px)}
+.hero .bis{font-size:clamp(24px,min(7.4vw,4.4svh),46px);line-height:1.5}
+.hero .tr{font-size:clamp(14px,min(3.9vw,2.2svh),19px);max-width:30ch;text-wrap:balance;line-height:1.3}
+.hero .logo{width:min(84%,clamp(180px,36svh,340px))}
+.hero .big{font-size:clamp(34px,min(10.4vw,6.4svh),70px);line-height:1}
+.hero .pre{font:600 clamp(15px,min(4vw,2.3svh),19px) Nunito,sans-serif;color:var(--soft);letter-spacing:.14em;text-transform:uppercase}
+.hero .date{font-size:clamp(15px,min(4.2vw,2.4svh),20px)}
+.hero .cue{margin-top:clamp(4px,1.4svh,14px)}
+.scrollcue{position:absolute;bottom:clamp(14px,2.6svh,26px);left:0;right:0;width:max-content;margin:0 auto;display:grid;justify-items:center;gap:4px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.scrollcue::after{content:"";width:1px;height:22px;background:linear-gradient(var(--lav),transparent)}
+@media(max-height:700px){.scrollcue{display:none}.card{padding-bottom:26px}}
+@media(orientation:landscape) and (max-height:520px){
+  .frame{width:min(94vw,760px)}
+  .arch,.hero .tr{display:none}
+  .card{padding:6px 18px;gap:2px;border-radius:24px;background:radial-gradient(closest-side,rgba(27,19,64,.65),rgba(27,19,64,.3) 65%,transparent)}
+  .hero .bis{font-size:24px}.hero .logo{width:180px}.hero .big{font-size:36px}
+}
+.ready .hero .o,.ready .hero .i{animation:draw 2.4s .2s cubic-bezier(.6,0,.3,1) both}
+.arch.drawn path{animation:none!important}
+.ready .hero .card>*{animation:rise 1.1s var(--d,2s) both}
+.ready .hero .card>.bis{animation:wipe 1.8s 1.1s ease-out both}
+.ready .hero .card>.logo{animation:pop 1.2s var(--d) cubic-bezier(.3,1.5,.5,1) both}
+.ready .scrollcue{animation:rise 1s 4.2s both,bob 2.4s 5.2s ease-in-out infinite}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+@keyframes wipe{from{clip-path:inset(0 0 0 100%);opacity:.3}}
+@keyframes bob{50%{transform:translateY(7px)}}
+
+/* the shop */
+#shop .stage{align-content:space-between;padding:max(12vh,78px) 20px max(6vh,30px)}
+.stop,.sbot{display:grid;justify-items:center;gap:10px}
+#shop .big{font-size:clamp(38px,7.4vw,84px)}
+.lead2{font:600 clamp(18px,2.4vw,24px) Nunito,sans-serif;color:var(--ink);max-width:30ch;text-wrap:balance}
+@media(max-aspect-ratio:4/5){#shop .big{font-size:clamp(34px,10vw,54px)}}
+
+/* the ribbon */
+#ribbon .stage{align-content:end;padding-bottom:max(7vh,34px);gap:10px;background:linear-gradient(transparent 50%,rgba(27,19,64,.55) 78%,rgba(27,19,64,.8))}
+.snip{display:grid;justify-items:center;gap:8px;border:0;background:none;cursor:pointer;color:var(--ink);font:600 17px Nunito,sans-serif;text-shadow:0 2px 10px rgba(20,8,50,.7)}
+.snip span{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff3c9,#f3d58f 45%,#c9973e);box-shadow:0 0 0 0 rgba(243,213,143,.6),0 8px 20px rgba(20,8,50,.5);animation:ping 1.8s ease-out infinite}
+.snip svg{width:46px;height:46px}
+@keyframes ping{70%{box-shadow:0 0 0 18px rgba(243,213,143,0),0 8px 20px rgba(20,8,50,.5)}100%{box-shadow:0 0 0 0 rgba(243,213,143,0),0 8px 20px rgba(20,8,50,.5)}}
+.door{display:grid;gap:6px;justify-items:center;max-width:720px}
+.door .ar{font-size:clamp(26px,4.6vw,44px);color:var(--cream);line-height:1.7}
+.door .tr{font-size:clamp(17px,2.2vw,22px);max-width:36ch;text-wrap:balance}
+
+/* verses */
+.verse{max-width:880px;display:grid;gap:12px;padding:clamp(18px,4vw,40px) clamp(14px,3vw,40px);border-radius:28px;background:radial-gradient(closest-side,rgba(27,19,64,.62),rgba(27,19,64,.32) 60%,transparent)}
+.verse .ar{font-size:clamp(25px,4.2vw,44px);color:#fff4e6}
+.verse .en{font:italic 500 clamp(18px,2.5vw,26px)/1.35 Nunito,sans-serif;text-wrap:balance}
+.verse hr{width:90px;border:0;height:6px;margin:6px auto;background:radial-gradient(circle,var(--butter) 2.5px,transparent 3px) 0 0/22px 6px repeat-x}
+
+/* inside */
+#inside .stage{align-content:end;padding-bottom:max(8vh,40px)}
+.caps{display:grid;justify-items:center}
+.caps>p{grid-area:1/1;padding:10px 22px;border-radius:999px;background:rgba(38,24,78,.72);border:1px solid var(--line);font:600 clamp(18px,2.4vw,24px) Fredoka,sans-serif;color:var(--ink);text-shadow:none}
+
+/* panels */
+.panel{width:min(760px,100%);background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,44px);box-shadow:0 30px 80px rgba(10,4,30,.45)}
+.panel h2{text-align:center;margin-bottom:10px;color:var(--ink)}
+.panel .lead{text-align:center;color:var(--soft);max-width:56ch;margin:0 auto 22px}
+.orn{display:block;width:120px;height:10px;margin:6px auto 18px;background:radial-gradient(circle,var(--lav) 3px,transparent 3.5px) 0 50%/20px 10px repeat-x}
+
+/* hosts: two swing tags on strings */
+.salam{font:italic 500 19px/1.6 Nunito,sans-serif;text-align:center;color:var(--soft);max-width:52ch;margin:0 auto 26px;text-wrap:pretty}
+.tags{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;justify-items:center}
+.swing{--u:0;position:relative;width:min(250px,100%);border:0;padding:0;background:none;cursor:pointer;color:#3a1f5c;transform-origin:50% 0;transform:translateY(calc((1 - var(--u)) * -46px)) rotate(calc((1 - var(--u)) * -16deg));opacity:var(--u);transition:transform .6s cubic-bezier(.3,1.5,.5,1),opacity .4s}
+.swing::before{content:"";display:block;width:2px;height:34px;margin:0 auto;background:linear-gradient(#e7d4f7,#b98fd8)}
+.swing .card2{display:grid;gap:4px;justify-items:center;padding:30px 18px 24px;border-radius:10px;background:linear-gradient(160deg,#fff7ef,#f1dcff);clip-path:polygon(22% 0,78% 0,100% 16%,100% 100%,0 100%,0 16%);box-shadow:inset 0 0 0 2px rgba(155,108,195,.25)}
+.swing .card2::before{content:"";width:16px;height:16px;border-radius:50%;margin-top:-16px;margin-bottom:10px;background:#2b1d5c;box-shadow:0 0 0 4px #e9c97a}
+.swing small{font:700 12px Nunito,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--lav2)}
+.swing h3{font-size:clamp(24px,3vw,30px);line-height:1.15;color:#3a1f5c;text-wrap:balance}
+.swing .mk{width:44px;height:44px;border-radius:12px;margin-top:8px;background:var(--mark,var(--orchid)) center/cover no-repeat}
+.tapnote{text-align:center;font-size:14px;color:var(--soft);margin-top:18px}
+
+/* opening day: a scratch-to-reveal gift tag */
+.gift{position:relative;width:min(300px,100%);height:170px;margin:0 auto 18px;border-radius:18px;background:linear-gradient(150deg,#fff7ef,#f6e4ff);color:#3a1f5c;display:grid;place-items:center;align-content:center;text-align:center;box-shadow:0 10px 30px rgba(10,4,30,.4);overflow:hidden}
+.gift b{display:block;font:600 22px Fredoka,sans-serif}
+.gift strong{display:block;font:600 34px/1.1 Fredoka,sans-serif;color:var(--lav2)}
+.gift span{font-weight:700}
+#foil{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s}
+.gift.shown #foil{opacity:0;pointer-events:none}
+.gift.shown>div{animation:pop .7s cubic-bezier(.3,1.5,.5,1)}
+.when{display:none;text-align:center}
+.shown~.when,.day-open .when{display:block}
+.btn.revealbtn{display:flex;width:max-content;margin:-6px auto 18px}
+.shown~.revealbtn{display:none}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:460px;margin:6px auto 22px}
+.count div{border:1px solid var(--line);border-radius:14px;padding:10px 4px;background:rgba(10,4,30,.25)}
+.count b{display:block;font:600 clamp(28px,5vw,42px)/1 Fredoka,sans-serif;color:var(--butter)}
+.count span{font-size:13px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:14px;border:0;background:linear-gradient(#f2e2ff,#c9a7e8);color:#2a1648;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.ghost{background:rgba(10,4,30,.25);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--lav)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+
+/* visit */
+#visit{touch-action:pan-y}
+@media(min-width:901px){#visit.flow{justify-items:end;padding-right:6vw}#duas.flow{justify-items:start;padding-left:6vw}#duas .panel{width:min(560px,100%)}}
+#visit .panel{width:min(480px,100%)}
+@media(max-width:900px){#visit.flow{padding-top:70vh}}
+@media(max-aspect-ratio:4/5){#visit .panel,#duas .panel{position:sticky;top:max(12px,calc(100svh - var(--ph,55vh) - 12px))}#visit h2,#duas h2{font-size:36px}#duas .lead,#duas .orn{display:none}#duas .panel{padding:18px 20px}#duas label{position:absolute;opacity:0;pointer-events:none}#duas textarea{min-height:72px;margin-top:10px}#duas .status{margin-top:10px;font-size:15px}}
+.vname{font:600 clamp(28px,4vw,38px) Fredoka,sans-serif;text-align:center}
+.addr{text-align:center;color:var(--soft);margin:6px 0 20px}
+
+/* duas */
+label{display:block;font-size:15px;color:var(--soft);margin:18px 0 8px;text-align:center}
+.field{width:100%;min-height:50px;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.08);font-size:18px;text-align:start}
+textarea.field{min-height:96px;resize:vertical}
+.status{text-align:center;margin-top:16px;min-height:1.5em;color:var(--butter)}
+#duas{pointer-events:none}#duas .panel{pointer-events:auto} /* taps reach the balloons behind this chapter */
+#tags{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:0;overflow:clip;pointer-events:none}
+.tag{position:absolute;top:0;left:0;padding:46px 4px 6px;border:0;background:none;cursor:pointer;pointer-events:auto;touch-action:pan-y;visibility:hidden}
+.tag.back{padding:6px 4px 46px}
+.tag span{display:block;max-width:clamp(84px,9vw,130px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 10px;border-radius:999px;background:rgba(27,19,64,.78);border:1px solid var(--line);color:#fff1dc;font-size:13px;line-height:1.5}
+.reader{width:min(560px,calc(100vw - 28px));max-height:82svh;margin:auto;padding:26px 22px 20px;border:1px solid var(--line);border-radius:24px;background:#2a1b58;color:var(--ink);overscroll-behavior:contain;text-align:center}
+.reader::backdrop{background:rgba(14,8,36,.7)}
+.reader h2{font-size:30px}
+.duas{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.duas li{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid var(--line);overflow-wrap:anywhere}
+.duas p{font:italic 500 20px/1.45 Nunito,Amiri,sans-serif}
+.duas b{display:block;margin-top:6px;font-weight:700;color:var(--cream)}
+
+/* finale */
+#finale .stage{align-content:center}
+.close{display:grid;gap:12px;justify-items:center;opacity:var(--a,0);transition:opacity .6s;padding:28px 16px;border-radius:28px;background:radial-gradient(closest-side,rgba(27,19,64,.6),rgba(27,19,64,.32) 60%,transparent)}
+.close .ar{font-size:clamp(24px,4vw,40px);color:var(--cream)}
+.close .logo{width:min(64vw,300px)}
+.sign{font:italic 500 19px Nunito,sans-serif;color:var(--soft);max-width:40ch;text-wrap:balance}
+.tagline{font:600 clamp(20px,3vw,28px) Fredoka,sans-serif;color:var(--butter)}
+.foot{position:relative;z-index:1;text-align:center;padding:0 16px 40px;font-size:13px;color:var(--soft)}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame{transform:none}*{transition:none!important;animation:none!important}.swing{transform:none;opacity:1}.close{opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="tags" hidden></div>
+
+<div class="loader" role="status"><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><p>Opening the doors…</p></div>
+
+<div class="top"><button class="home" id="home" aria-label="Back to the beginning"></button></div>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+
+<main>
+<section class="ch pin" id="sky" data-name="Bismillah" style="height:210vh">
+  <div class="stage shade hero">
+    <div class="frame" id="frame">
+      <svg class="arch" id="arch" aria-hidden="true"></svg>
+      <div class="card">
+        <p class="ar bis" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p class="tr" style="--d:2.1s">In the name of Allah, the Most Gracious, the Most Merciful</p>
+        <div class="logo" role="img" aria-label="JUniverse — Little icons, limitless style" style="--d:2.5s"></div>
+        <p class="pre" style="--d:3s">You are invited to the</p>
+        <h1 class="big" style="--d:3.3s">Grand Opening</h1>
+        <p class="date" data-c="dateLine" style="--d:3.7s"></p>
+        <button class="cue" data-go="shop" style="--d:4s">Open the invitation</button>
+      </div>
+      <p class="scrollcue" aria-hidden="true">Scroll</p>
+    </div>
+  </div>
+</section>
+
+<section class="ch pin" id="shop" data-name="The shop" style="height:220vh">
+  <div class="stage shade">
+    <div class="stop">
+      <h2 class="big" data-c="tagline"></h2>
+    </div>
+    <div class="sbot">
+      <p class="lead2">A kidswear boutique of Korean &amp; trending designs</p>
+      <p class="hint">Keep scrolling to the doors</p>
+    </div>
+  </div>
+</section>
+
+<section class="ch pin" id="ribbon" data-name="The ribbon" style="height:260vh">
+  <div class="stage shade">
+    <button class="snip" id="snip" type="button"><span><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#3a1f5c" stroke-width="3.2" stroke-linecap="round"><circle cx="12" cy="35" r="6.5"/><circle cx="12" cy="13" r="6.5"/><path d="M17.5 31 42 12M17.5 17 42 36"/></g><circle cx="27" cy="24" r="2" fill="#3a1f5c"/></svg></span>Cut the ribbon</button>
+    <div class="door fade" id="door" style="--a:0">
+      <p class="ar" lang="ar" dir="rtl">وَقُل رَّبِّ أَدْخِلْنِي مُدْخَلَ صِدْقٍ وَأَخْرِجْنِي مُخْرَجَ صِدْقٍ</p>
+      <p class="tr">“And say, ‘My Lord, cause me to enter a sound entrance and to exit a sound exit.’”</p>
+      <p class="cite">From Surah Al-Isra, 17:80</p>
+    </div>
+  </div>
+</section>
+
+<section class="ch pin" id="verses" data-name="The verses" style="height:240vh">
+  <div class="stage shade">
+    <div class="verse">
+      <p class="ar fade" lang="ar" dir="rtl" id="v1">وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ ۚ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ</p>
+      <p class="en fade" id="v2">“And my success is not but through Allah. Upon Him I have relied, and to Him I return.” <span class="cite">From Surah Hud, 11:88</span></p>
+      <hr class="fade" id="v5">
+      <p class="ar fade" lang="ar" dir="rtl" id="v3">رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ</p>
+      <p class="en fade" id="v4">“My Lord, indeed I am, for whatever good You would send down to me, in need.” <span class="cite">From Surah Al-Qasas, 28:24</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="ch pin" id="inside" data-name="Inside" style="height:320vh">
+  <div class="stage shade">
+    <div class="caps">
+      <p class="fade" id="n1" style="--a:0">Tiered ruffle dresses</p>
+      <p class="fade" id="n2" style="--a:0">Gingham, stripes &amp; smocked sets</p>
+      <p class="fade" id="n3" style="--a:0">Knit cardigans &amp; dungarees</p>
+      <p class="fade" id="n4" style="--a:0">Bucket hats, toys &amp; little treasures</p>
+    </div>
+  </div>
+</section>
+
+<section class="ch flow" id="hosts" data-name="The hosts" style="min-height:240vh">
+  <div class="panel">
+    <h2>Your Hosts</h2>
+    <span class="orn"></span>
+    <p class="salam">Assalamu alaikum wa rahmatullahi wa barakatuh. With gratitude to Allah, we warmly invite you and your family to the grand opening of our kidswear store, JUniverse. Your presence and your duas would mean the world to us.</p>
+    <div class="tags">
+      <button class="swing" type="button" aria-label="Swing the first host's tag"><span class="card2"><small>Owner</small><h3 data-c="owner1"></h3><span class="mk"></span></span></button>
+      <button class="swing" type="button" aria-label="Swing the second host's tag"><span class="card2"><small>Owner</small><h3 data-c="owner2"></h3><span class="mk"></span></span></button>
+    </div>
+    <p class="tapnote">Tap a tag to swing it in</p>
+  </div>
+</section>
+
+<section class="ch flow" id="day" data-name="Opening day" style="min-height:260vh">
+  <div class="panel" id="dayPanel">
+    <h2>Opening Day</h2>
+    <span class="orn"></span>
+    <p class="lead">Scratch the gift tag to reveal the day.</p>
+    <div class="gift" id="tag">
+      <div><b data-c="weekday"></b><strong data-c="dateLong"></strong><span data-c="time"></span></div>
+      <canvas id="foil" aria-hidden="true"></canvas>
+    </div>
+    <button class="btn ghost revealbtn" id="reveal" type="button">Just reveal it</button>
+    <div class="when">
+      <div class="count" id="count" aria-live="polite"></div>
+      <div class="btns"><a class="btn" id="gcal" target="_blank" rel="noopener">Add to Google Calendar</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch flow" id="visit" data-name="Visit us" style="min-height:220vh">
+  <div class="panel">
+    <h2>Visit Us</h2>
+    <span class="orn"></span>
+    <p class="vname" data-c="venue"></p>
+    <p class="addr" data-c="address"></p>
+    <p class="lead">Bring the little ones. We can't wait to meet them.</p>
+    <div class="btns" id="vlinks"></div>
+  </div>
+</section>
+
+<section class="ch flow" id="duas" data-name="Your duas" style="min-height:220vh">
+  <form class="panel" id="duaForm">
+    <h2>Send a Dua</h2>
+    <span class="orn"></span>
+    <p class="lead">Write a dua for JUniverse. It floats in front of the shop as a balloon with your name on it. Tap any balloon to read its dua.</p>
+    <label for="dname">Your name</label>
+    <input class="field" id="dname" maxlength="40" autocomplete="name" placeholder="Your name">
+    <label for="dua">Your dua</label>
+    <textarea class="field" id="dua" maxlength="240" placeholder="Your dua: May Allah put barakah in this shop…"></textarea>
+    <p class="status" id="dstatus" aria-live="polite"></p>
+    <div class="btns" style="margin-top:12px"><button class="btn" type="submit" id="duaSend">Release a balloon</button><a class="btn ghost" id="duaWa" target="_blank" rel="noopener" hidden>Send it to the owners</a><button class="btn ghost" type="button" id="duaAll" hidden></button></div>
+  </form>
+</section>
+
+<section class="ch pin" id="finale" data-name="Balloons" style="height:280vh">
+  <div class="stage shade">
+    <button class="cue" id="releaseAll">Release the balloons</button>
+    <div class="close" id="close">
+      <p class="ar" lang="ar" dir="rtl">اللَّهُمَّ بَارِكْ لَهُمْ فِي مَا رَزَقْتَهُمْ وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ</p>
+      <p class="tr">“O Allah, bless them in what You have provided them, and forgive them and have mercy upon them.”</p>
+      <p class="cite">Sahih Muslim 2042</p>
+      <div class="logo" role="img" aria-label="JUniverse"></div>
+      <p class="tagline" data-c="tagline"></p>
+      <p class="sign">With love, <span data-c="ownersLine"></span></p>
+      <button class="cue" data-go="shop">Back to the start</button>
+    </div>
+  </div>
+</section>
+</main>
+<dialog class="reader" id="reader" aria-labelledby="readT">
+  <h2 id="readT"></h2>
+  <ul class="duas" id="readL"></ul>
+  <form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+<p class="foot">Made with love for the grand opening of JUniverse.</p>
+
+<script>setTimeout(()=>document.documentElement.classList.add('ready'),7000)</script>
+<script>
+/* ================= EDIT THE INVITATION DETAILS HERE ================= */
+const CONFIG = {
+  brand: 'JUniverse',
+  owners: ['B. Mohamed Thanveer', 'B. Mohamed Musthaq'],
+  // Opening time in India time (+05:30). PLACEHOLDER: change the hours to the real opening time.
+  start: '2026-12-25T10:00:00+05:30',
+  end:   '2026-12-25T13:00:00+05:30',
+  venue: 'Juniverse Kidswear',
+  address: '',                   // street and city. Empty = hidden
+  mapUrl: 'https://share.google/SnM1sw8qAcuIY9yXE', // Google Maps link. Empty = search by venue + address
+  whatsapp: '919080946789',      // digits with country code
+  tagline: 'Little icons, limitless style'
+};
+/* ==================================================================== */
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const S = window.S = {g: 0, p: 0, cut: 0, wave: 0, done: false, duas: [], fresh: null,
+  reduced: matchMedia('(prefers-reduced-motion: reduce)').matches};
+const sm = (a, b, x) => (x = Math.min(1, Math.max(0, (x - a) / (b - a))), x * x * (3 - 2 * x));
+const tz = 'Asia/Kolkata', st = new Date(CONFIG.start), en = new Date(CONFIG.end);
+const fmt = (o, l = 'en-GB') => new Intl.DateTimeFormat(l, {timeZone: tz, ...o}).format(st);
+const weekday = fmt({weekday: 'long'}), dateLong = fmt({day: 'numeric', month: 'long', year: 'numeric'});
+const time = fmt({hour: 'numeric', minute: '2-digit', hour12: true}, 'en-US');
+const D = {...CONFIG, weekday, dateLong, time, owner1: CONFIG.owners[0], owner2: CONFIG.owners[1],
+  ownersLine: CONFIG.owners.join(' & '), dateLine: `${weekday}, ${dateLong} · ${time}`};
+$$('[data-c]').forEach(e => { e.textContent = D[e.dataset.c] ?? ''; if (!e.textContent && e.matches('p')) e.hidden = true; });
+const place = [CONFIG.venue, CONFIG.address].filter(Boolean).join(', ');
+const wa = t => `https://wa.me/${CONFIG.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(t)}`;
+const now = () => performance.now() / 1000;
+
+/* the logo: its black background is keyed out once, so it sits on any colour */
+{
+  const im = new Image();
+  im.onload = () => {
+    try {
+      const c = document.createElement('canvas'), x = c.getContext('2d', {willReadFrequently: true});
+      const cut = (sx, sy, w, h) => {
+        c.width = w; c.height = h; x.drawImage(im, sx, sy, w, h, 0, 0, w, h);
+        const d = x.getImageData(0, 0, w, h), a = d.data;
+        for (let i = 0; i < a.length; i += 4) {
+          const m = Math.max(a[i], a[i + 1], a[i + 2]), k = Math.min(1, Math.max(0, (m - 12) / 98));
+          a[i + 3] = k * 255;
+          if (k > 0 && k < 1) for (let j = 0; j < 3; j++) a[i + j] = Math.min(255, a[i + j] / k);
+        }
+        x.putImageData(d, 0, 0); return `url(${c.toDataURL('image/png')})`;
+      };
+      document.documentElement.style.setProperty('--logo', cut(200, 92, 556, 428));
+      document.documentElement.style.setProperty('--mark', cut(385, 103, 219, 233));
+      document.documentElement.classList.add('keyed');
+    } catch { // opened as a file, where the browser will not let a canvas read the picture
+      document.documentElement.style.setProperty('--logo', 'url(logo.jpg)');
+      document.documentElement.classList.add('keyed', 'rawlogo');
+    }
+  };
+  im.src = 'logo.jpg';
+}
+
+/* chapters, rail and scroll progress */
+const secs = $$('.ch'), rail = $('#rail');
+rail.innerHTML = secs.map((s, i) => `<button data-i="${i}" aria-label="${s.dataset.name}" title="${s.dataset.name}"></button>`).join('');
+const dots = [...rail.children];
+let B = [];
+const measure = () => B = secs.map(s => [s.offsetTop, s.offsetHeight]);
+measure(); addEventListener('resize', measure); addEventListener('load', measure);
+document.fonts?.ready.then(measure);
+const go = (s, how = S.reduced ? 'auto' : 'smooth') => {
+  const p = s.querySelector('.panel');
+  const y = p ? s.offsetTop + p.offsetTop - Math.max(16, (innerHeight - p.offsetHeight) / 2) : s.offsetTop + (s.id === 'sky' ? 0 : innerHeight * .2);
+  scrollTo({top: y, behavior: how});
+};
+rail.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(secs[+b.dataset.i]); });
+$$('[data-go]').forEach(b => b.addEventListener('click', () => go($('#' + b.dataset.go))));
+$('#home').addEventListener('click', () => scrollTo({top: 0, behavior: S.reduced ? 'auto' : 'smooth'}));
+
+/* the hero arch: a round-topped arch like the shop's niches, outlined in little lights */
+const frame = $('#frame'), archSvg = $('#arch');
+let aw = 0, ah = 0;
+function drawArch() {
+  const w = frame.clientWidth, h = frame.clientHeight;
+  if (w === aw && h === ah) return;
+  if (aw) archSvg.classList.add('drawn'); // the stroke animation plays only once
+  aw = w; ah = h;
+  const path = i => { const r = w / 2 - i; return `M${i} ${h - i}V${r + i}A${r} ${r} 0 0 1 ${w - i} ${r + i}V${h - i}Z`; };
+  const beads = [], r = w / 2 - 1, gap = 21;
+  const side = (r + 1 > h - 1) ? 0 : h - 1 - (r + 1), arc = Math.PI * r, L = side * 2 + arc;
+  for (let s = 0, k = 0; s < L; s += gap, k++) {
+    let x, y;
+    if (s < side) { x = 1; y = h - 1 - s; }
+    else if (s < side + arc) { const a = Math.PI - (s - side) / r; x = w / 2 + Math.cos(a) * r; y = r + 1 - Math.sin(a) * r; }
+    else { x = w - 1; y = r + 1 + (s - side - arc); }
+    beads.push(`<circle class="bead b${k % 3 + 1}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2"/>`);
+  }
+  archSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  archSvg.innerHTML = `<defs><radialGradient id="af" cx="50%" cy="56%" r="62%"><stop offset="0" stop-color="#1b1340" stop-opacity=".72"/><stop offset="1" stop-color="#1b1340" stop-opacity=".34"/></radialGradient></defs>
+    <path class="o" pathLength="1" d="${path(1)}"/><path class="i" pathLength="1" d="${path(12)}"/>${beads.join('')}`;
+}
+drawArch(); new ResizeObserver(drawArch).observe(frame);
+let lastX = -1;
+const cssZoom = !S.reduced && CSS.supports('animation-timeline: scroll()');
+
+/* the ribbon */
+const snip = $('#snip'), door = $('#door');
+const cutRibbon = () => { S.cut ||= now(); };
+snip.addEventListener('click', cutRibbon);
+
+/* verses, captions, hosts */
+const v = ['#v1', '#v2', '#v5', '#v3', '#v4'].map($), caps = ['#n1', '#n2', '#n3', '#n4'].map($);
+const swings = $$('.swing'), tapU = [0, 0];
+swings.forEach((b, i) => b.addEventListener('click', () => { tapU[i] = 1; }));
+
+/* opening day: scratch the foil to reveal the date */
+const tag = $('#tag'), foil = $('#foil');
+let counting = 0;
+function reveal() {
+  if (tag.classList.contains('shown')) return;
+  tag.classList.add('shown');
+  countdown();
+}
+$('#reveal').addEventListener('click', reveal);
+{
+  const fx = foil.getContext('2d', {willReadFrequently: true});
+  let fw = 0, fh = 0, k = 1, moves = 0;
+  const paint = () => {
+    k = Math.min(2, devicePixelRatio || 1); fw = foil.width = Math.round(foil.clientWidth * k); fh = foil.height = Math.round(foil.clientHeight * k);
+    const g = fx.createLinearGradient(0, 0, fw, fh); g.addColorStop(0, '#d9b8f5'); g.addColorStop(.5, '#b98fd8'); g.addColorStop(1, '#9b6cc3');
+    fx.globalCompositeOperation = 'source-over'; fx.fillStyle = g; fx.fillRect(0, 0, fw, fh);
+    fx.fillStyle = 'rgba(255,255,255,.55)';
+    for (let i = 0; i < 70; i++) { fx.beginPath(); fx.arc(((i * 97) % 101) / 101 * fw, ((i * 61) % 89) / 89 * fh, (1 + i % 3) * k, 0, 7); fx.fill(); }
+    fx.fillStyle = '#fff8ee'; fx.textAlign = 'center'; fx.textBaseline = 'middle';
+    fx.font = `600 ${26 * k}px Fredoka, sans-serif`; fx.fillText('Scratch me ✦', fw / 2, fh / 2 - 8 * k);
+    fx.font = `600 ${14 * k}px Nunito, sans-serif`; fx.fillText('A gift tag for you', fw / 2, fh / 2 + 22 * k);
+  };
+  const cleared = () => { const a = fx.getImageData(0, 0, fw, fh).data; let n = 0, t = 0; for (let i = 3; i < a.length; i += 64) { t++; if (a[i] < 40) n++; } return n / t; };
+  let last = null;
+  const rub = e => {
+    const r = foil.getBoundingClientRect(), x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k;
+    fx.globalCompositeOperation = 'destination-out'; fx.lineCap = 'round'; fx.lineWidth = 38 * k;
+    fx.beginPath(); fx.moveTo(...(last || [x - .1, y])); fx.lineTo(x, y); fx.stroke(); last = [x, y];
+    if (++moves % 6 === 0 && cleared() > .45) reveal();
+  };
+  foil.addEventListener('pointerdown', e => { last = null; foil.setPointerCapture(e.pointerId); rub(e); });
+  foil.addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'touch') { if (foil.hasPointerCapture(e.pointerId)) rub(e); } });
+  foil.addEventListener('pointerup', () => { last = null; if (cleared() > .3) reveal(); });
+  (document.fonts?.ready || Promise.resolve()).then(paint);
+  new ResizeObserver(() => { if (!tag.classList.contains('shown') && foil.clientWidth && Math.round(foil.clientWidth * k) !== fw) paint(); }).observe(foil);
+}
+function countdown() {
+  if (counting) return;
+  const el = $('#count');
+  const draw = () => {
+    const s = Math.max(0, Math.floor((st - Date.now()) / 1000));
+    if (!s) { el.innerHTML = '<p style="grid-column:1/-1;font-size:20px">Alhamdulillah, JUniverse is open!</p>'; clearInterval(counting); return; }
+    el.innerHTML = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60]
+      .map((n, k) => `<div><b>${n}</b><span>${['Days', 'Hours', 'Minutes', 'Seconds'][k]}</span></div>`).join('');
+  };
+  draw(); counting = setInterval(draw, 1000) || 1;
+}
+if (S.reduced) reveal();
+const z = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
+$('#gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&' + new URLSearchParams({
+  text: 'JUniverse Grand Opening', dates: `${z(st)}/${z(en)}`,
+  location: place, details: "Insha'Allah, we look forward to welcoming you and your little ones.", ctz: tz});
+
+/* visit links */
+const links = [['Open in Google Maps', CONFIG.mapUrl || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place)]];
+if (CONFIG.whatsapp) links.push(['WhatsApp us', `https://wa.me/${CONFIG.whatsapp.replace(/\D/g, '')}`]);
+$('#vlinks').replaceChildren(...links.map(([t, h], k) => Object.assign(document.createElement('a'),
+  {className: k ? 'btn ghost' : 'btn', href: h, target: '_blank', rel: 'noopener', textContent: t})));
+// phones: these panels pin to the bottom edge so the shop and the balloons stay in view above them
+for (const p of $$('#visit .panel, #duas .panel')) new ResizeObserver(() => p.style.setProperty('--ph', p.offsetHeight + 'px')).observe(p);
+
+/* finale */
+const close = $('#close'), releaseAll = $('#releaseAll');
+releaseAll.addEventListener('click', () => { S.wave ||= now(); });
+
+let cur = -1;
+const seen = new Map(); // write a style only when it changes: an unchanged write still restyles the page
+const put = (e, k, val) => { const m = seen.get(e) || seen.set(e, {}).get(e); if (m[k] !== val) { m[k] = val; e.style.setProperty(k, val); } };
+function tick() {
+  const y = scrollY; let i = 0;
+  for (let k = 0; k < B.length; k++) if (y >= B[k][0] - 2) i = k;
+  const last = i === B.length - 1;
+  const p = Math.min(1, Math.max(0, (y - B[i][0]) / (last ? Math.max(1, B[i][1] - innerHeight) : B[i][1])));
+  S.g = i + p; S.p = p;
+  if (i !== cur) { cur = i; if (secs[i].id === 'duas') S.duasIn(); dots.forEach((d, k) => d.setAttribute('aria-current', k === i)); }
+  const pl = k => Math.min(1, Math.max(0, (y - B[k][0]) / B[k][1]));
+  const x = +sm(.08, .46, pl(0)).toFixed(3);
+  if (x !== lastX) { lastX = x; if (!cssZoom) frame.style.setProperty('--x', x); frame.classList.toggle('zoom', x > 0); frame.classList.toggle('off', x >= 1); }
+  if (pl(2) > .55) cutRibbon(); // nobody gets stuck at the ribbon
+  if (snip.hidden !== !!S.cut) snip.hidden = !!S.cut;
+  put(door, '--a', S.cut ? (S.reduced ? 1 : +sm(.4, 1.6, now() - S.cut).toFixed(2)) : 0);
+  const pv = pl(3);
+  [[.02, .12], [.1, .2], [.24, .3], [.28, .38], [.36, .46]].forEach(([a, b], k) => put(v[k], '--a', S.reduced ? 1 : sm(a, b, pv)));
+  const pi = pl(4);
+  caps.forEach((c, k) => { const a = .04 + k * .23, b = a + .2; put(c, '--a', +(sm(a, a + .05, pi) * (1 - sm(b - .05, b, pi))).toFixed(2)); });
+  const ph = pl(5);
+  swings.forEach((s, k) => put(s, '--u', Math.max(tapU[k], sm(.1 + k * .05, .22 + k * .05, ph))));
+  if (pl(6) > .55) reveal();
+  if (last && p > .3) S.wave ||= now();
+  if (releaseAll.hidden !== !!S.wave) releaseAll.hidden = !!S.wave;
+  put(close, '--a', S.done ? 1 : sm(.72, .88, last ? p : 0));
+  requestAnimationFrame(tick);
+}
+
+/* duas: kept online by /api/duas for every guest to read. If that is unreachable they stay on this phone */
+const KEY = 'juniverse-duas', dua = $('#dua'), dname = $('#dname'), dstat = $('#dstatus'), duaAll = $('#duaAll'), duaWa = $('#duaWa'), reader = $('#reader');
+let local = [], online = [], sent = [];
+try { local = (JSON.parse(localStorage.getItem(KEY)) || []).filter(d => d && typeof d.text === 'string'); } catch {}
+const syncDuas = () => {
+  S.duas = [...local, ...sent.filter(a => !online.some(b => b.id === a.id)), ...online];
+  duaAll.hidden = !S.duas.length; duaAll.textContent = `Read all duas (${S.duas.length})`;
+};
+const loadDuas = () => fetch('/api/duas').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { online = d; syncDuas(); dstat.textContent ||= 'Every guest will be able to read it.'; }).catch(() => {});
+// guests' words always go in as text, never as HTML
+S.read = (items, title = 'A dua for JUniverse') => {
+  $('#readT').textContent = title;
+  $('#readL').replaceChildren(...items.map(d => { const li = document.createElement('li'), p = document.createElement('p'), b = document.createElement('b'); p.textContent = d.text; p.dir = b.dir = 'auto'; b.textContent = d.name || 'A guest'; li.append(p, b); return li; }));
+  reader.showModal(); reader.scrollTop = 0;
+};
+reader.addEventListener('click', e => { if (e.target === reader) reader.close(); });
+duaAll.addEventListener('click', () => S.read(S.duas, 'Duas for JUniverse'));
+S.duasIn = loadDuas;
+// a personal link, like /#Abdul-Kareem, fills in the guest's name
+try {
+  const raw = location.hash.slice(1), h = decodeURIComponent(raw).replace(/[-_]+/g, ' ').trim();
+  if (h && !raw.startsWith('comment-') && !document.getElementById(raw)) dname.value = h;
+} catch {}
+syncDuas(); loadDuas();
+$('#duaForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = dname.value.trim(), text = dua.value.trim(), btn = $('#duaSend');
+  if (!name || !text) { dstat.textContent = name ? 'Please write your dua first.' : 'Please write your name first.'; (name ? dua : dname).focus(); return; }
+  btn.disabled = true;
+  let d = {name, text};
+  try {
+    const r = await fetch('/api/duas', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(d)});
+    if (!r.ok) throw 0;
+    sent.unshift(d = await r.json()); duaWa.hidden = true;
+    dstat.textContent = `JazakAllahu khairan, ${d.name}. Your balloon is up!`;
+  } catch {
+    local = [d, ...local].slice(0, 12); try { localStorage.setItem(KEY, JSON.stringify(local)); } catch {}
+    duaWa.href = wa(`A dua for JUniverse:\n${text}\n${name}`); duaWa.hidden = false;
+    dstat.textContent = 'Your balloon is floating on this phone only. Tap below to send your dua to the owners.';
+  }
+  S.fresh = d; syncDuas(); dua.value = ''; btn.disabled = false;
+});
+
+/* test hook: ?at=5.3 jumps to that point of the journey */
+const at = parseFloat(new URLSearchParams(location.search).get('at'));
+if (!isNaN(at)) addEventListener('load', () => { measure(); const k = Math.floor(at); scrollTo({top: B[k][0] + (at - k) * (k === B.length - 1 ? B[k][1] - innerHeight : B[k][1]), behavior: 'instant'}); });
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
