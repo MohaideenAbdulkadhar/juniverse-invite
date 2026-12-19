@@ -127,7 +127,8 @@ button,input,textarea{font:inherit;color:inherit}
 .door .tr{font-size:clamp(17px,2.2vw,22px);max-width:36ch;text-wrap:balance}
 
 /* verses */
-.verse{max-width:880px;display:grid;gap:12px;padding:clamp(18px,4vw,40px) clamp(14px,3vw,40px);border-radius:28px;background:radial-gradient(closest-side,rgba(27,19,64,.62),rgba(27,19,64,.32) 60%,transparent)}
+.verse{max-width:880px;display:grid;gap:12px;padding:clamp(18px,4vw,40px) clamp(14px,3vw,40px);border-radius:28px;background:radial-gradient(closest-side,rgba(27,19,64,.82),rgba(27,19,64,.55) 62%,transparent)}
+.verse .en .cite{display:block;margin-top:6px;font-style:normal}
 .verse .ar{font-size:clamp(25px,4.2vw,44px);color:#fff4e6}
 .verse .en{font:italic 500 clamp(18px,2.5vw,26px)/1.35 Nunito,sans-serif;text-wrap:balance}
 .verse hr{width:90px;border:0;height:6px;margin:6px auto;background:radial-gradient(circle,var(--butter) 2.5px,transparent 3px) 0 0/22px 6px repeat-x}
@@ -752,7 +753,7 @@ const mSatin = std({color: 0xb07ad6, roughness: .32, metalness: .18});
 const mPave = std({map: paveT, roughness: .9});
 const mCarpet = std({color: 0xa47ccc, roughness: .95});
 const mBead = new THREE.MeshBasicMaterial({color: WARM});
-const mShow = std({color: 0xfff1df, emissive: 0xffd9b0, emissiveIntensity: .9, roughness: .9});
+const mShow = std({color: 0xfff1df, emissive: 0xffd9b0, emissiveIntensity: .35, roughness: .9});
 
 /* ---------- shape helpers ---------- */
 function arch(p, x, y0, w, h, k = .5, start = 'move') {
@@ -989,6 +990,199 @@ function confetti(t) { // t: seconds since the cut
 }
 
 bake(shop); bake(street);
+await Promise.race([document.fonts.load('600 74px Fredoka'), new Promise(r => setTimeout(r, 2500))]); // the plaques paint with the brand font
+/* ---------- the boutique ---------- */
+const room = new THREE.Group(); scene.add(room);
+const IW = 9, ID = 40, IH = 7, NX = 8.6, ND = .6; // half width, depth and height of the room; the niche wall's face and depth
+const NICHES = [-11, -18, -25, -32]; // z of each niche, in caption order
+// clothes: flat silhouettes with a little depth; one material per colour and pattern, so bake() welds them into few draw calls
+const GCOL = {pink: '#f6bfd0', butter: '#ffe39a', lilac: '#cdb2ef', mint: '#bfe8d5', sky: '#bcd8f4', cream: '#fff1de', peach: '#ffcfb3', blush: '#f4a9bd'};
+const PATS = { // drawn light on white, so the material colour tints them
+  gingham: (c, s) => { c.fillStyle = '#fff'; c.fillRect(0, 0, s, s); c.fillStyle = 'rgba(0,0,0,.16)'; c.fillRect(0, 0, s / 2, s); c.fillRect(0, 0, s, s / 2); },
+  stripe: (c, s) => { c.fillStyle = '#fff'; c.fillRect(0, 0, s, s); c.fillStyle = 'rgba(0,0,0,.2)'; c.fillRect(0, 0, s, s / 2); },
+  dots: (c, s) => { c.fillStyle = '#dcdcdc'; c.fillRect(0, 0, s, s); c.fillStyle = '#fff'; for (const [x, y] of [[.25, .25], [.75, .75]]) { c.beginPath(); c.arc(x * s, y * s, s * .13, 0, 7); c.fill(); } },
+  floral: (c, s) => {
+    c.fillStyle = '#e2e2e2'; c.fillRect(0, 0, s, s);
+    for (const [x, y] of [[.25, .3], [.75, .8]]) {
+      c.fillStyle = '#fff'; for (let i = 0; i < 5; i++) { const a = i * PI * .4; c.beginPath(); c.arc((x + Math.cos(a) * .09) * s, (y + Math.sin(a) * .09) * s, s * .07, 0, 7); c.fill(); }
+      c.fillStyle = '#f2b65c'; c.beginPath(); c.arc(x * s, y * s, s * .05, 0, 7); c.fill();
+    }
+  }
+};
+const GM = new Map();
+function gm(col, pat = 'plain') {
+  const k = col + pat;
+  if (!GM.has(k)) GM.set(k, std({color: GCOL[col] || col, roughness: .85, map: pat === 'plain' ? null : tex(128, 128, PATS[pat], pat === 'stripe' ? [1, 6] : [5, 5])}));
+  return GM.get(k);
+}
+const shp = pts => { const s = new THREE.Shape(); s.moveTo(...pts[0]); for (const p of pts.slice(1)) p.length === 2 ? s.lineTo(...p) : s.quadraticCurveTo(...p); return s; };
+const ell = (x, y, rx, ry) => { const s = new THREE.Shape(); s.absellipse(x, y, rx, ry, 0, PI * 2); return s; };
+const heartS = (r, x = 0, y = 0) => { const s = new THREE.Shape(); s.moveTo(x, y - r); s.bezierCurveTo(x + r * 1.4, y - r * .2, x + r * .7, y + r * 1.1, x, y + r * .45); s.bezierCurveTo(x - r * .7, y + r * 1.1, x - r * 1.4, y - r * .2, x, y - r); return s; };
+const ext = (s, d = .06) => new THREE.ExtrudeGeometry(s, {depth: d, bevelEnabled: true, bevelThickness: .02, bevelSize: .02, bevelSegments: 1, curveSegments: 6}).translate(0, 0, -d / 2);
+const bar = (w, h, x, y) => new THREE.BoxGeometry(w, h, .05).translate(x, y, 0);
+function tier(yt, yb, wt, wb, n) { // one ruffle tier with a scalloped hem
+  const s = new THREE.Shape(); s.moveTo(-wt, yt); s.lineTo(wt, yt); s.lineTo(wb, yb);
+  const st = 2 * wb / n; for (let i = 0; i < n; i++) { const x0 = wb - i * st; s.quadraticCurveTo(x0 - st / 2, yb - .08, x0 - st, yb); }
+  return s;
+}
+const pleats = []; for (let i = 1; i < 10; i++) pleats.push([.5 - i * .1, i % 2 ? -.8 : -.86]);
+// each kind is a list of [geometry, role, z]; role b = the garment's own colour, t = cream trim, h = blush hearts, g = gold
+const KINDS = {
+  ruffle: [
+    [ext(shp([[-.15, 0], [-.25, -.03], [-.26, -.12], [-.2, -.22, -.23, -.42], [.23, -.42], [.2, -.22, .26, -.12], [.25, -.03], [.15, 0], [0, -.13, -.15, 0]])), 'b', .03],
+    ...[[-.38, -.7, .25, .36, 5], [-.64, -.98, .34, .47, 6], [-.92, -1.32, .43, .58, 7]].map(([t, b, wt, wb, n], i) => [ext(tier(t, b, wt, wb, n)), 'b', .02 - i * .012]),
+    [bar(.5, .05, 0, -.41), 't', .06]
+  ],
+  smock: [
+    [ext(shp([[-.14, 0], [-.22, -.04], [-.5, -1.2], [0, -1.28, .5, -1.2], [.22, -.04], [.14, 0], [0, -.1, -.14, 0]])), 'b', 0],
+    [ext(ell(-.27, -.13, .15, .12)), 'b', .02], [ext(ell(.27, -.13, .15, .12)), 'b', .02],
+    [ext(ell(-.075, -.085, .085, .07), .03), 't', .05], [ext(ell(.075, -.085, .085, .07), .03), 't', .05],
+    ...[-.24, -.29, -.34].map(y => [bar(.4, .015, 0, y), 't', .045])
+  ],
+  tee: [
+    [ext(shp([[-.12, 0], [-.3, -.06], [-.48, -.3], [-.36, -.42], [-.32, -.33], [-.32, -.9], [.32, -.9], [.32, -.33], [.36, -.42], [.48, -.3], [.3, -.06], [.12, 0], [0, -.1, -.12, 0]])), 'b', 0],
+    [ext(heartS(.08, 0, -.4), .02), 'h', .05]
+  ],
+  cardi: [
+    [ext(shp([[-.12, 0], [-.3, -.06], [-.52, -.78], [-.39, -.83], [-.32, -.38], [-.32, -.95], [.32, -.95], [.32, -.38], [.39, -.83], [.52, -.78], [.3, -.06], [.12, 0], [0, -.32]])), 'b', 0],
+    [bar(.03, .63, 0, -.635), 't', .05], [bar(.66, .06, 0, -.92), 't', .05],
+    ...[0, 1, 2, 3].map(i => [ext(heartS(.035, .06, -.42 - i * .13), .02), 'h', .055])
+  ],
+  dungaree: [
+    [bar(.05, .34, -.15, -.17), 'b', 0], [bar(.05, .34, .15, -.17), 'b', 0],
+    [ext(shp([[-.19, -.3], [.19, -.3], [.19, -.5], [-.19, -.5]])), 'b', .01],
+    [ext(shp([[-.3, -.46], [.3, -.46], [.37, -1.25], [.06, -1.25], [0, -.95], [-.06, -1.25], [-.37, -1.25]])), 'b', 0],
+    [new THREE.CylinderGeometry(.026, .026, .02, 10).rotateX(PI / 2).translate(-.15, -.33, 0), 'g', .05],
+    [new THREE.CylinderGeometry(.026, .026, .02, 10).rotateX(PI / 2).translate(.15, -.33, 0), 'g', .05],
+    [ext(heartS(.06, 0, -.41), .02), 'h', .045]
+  ],
+  skirt: [
+    [bar(.62, .08, 0, -.14), 'b', .01],
+    [ext(shp([[-.3, -.17], [.3, -.17], [.5, -.86], ...pleats, [-.5, -.86]])), 'b', 0],
+    [new THREE.BoxGeometry(.04, .07, .03).translate(-.27, -.11, 0), 'g', .03], [new THREE.BoxGeometry(.04, .07, .03).translate(.27, -.11, 0), 'g', .03]
+  ]
+};
+const hangerGeo = mergeGeometries([
+  new THREE.TorusGeometry(.42, .016, 5, 20, 1.5).rotateZ(PI / 2 - .75).translate(0, -.4, 0),
+  new THREE.TorusGeometry(.055, .012, 5, 12, PI * 1.5).rotateZ(-PI / 2).translate(0, .13, 0),
+  new THREE.CylinderGeometry(.012, .012, .08, 5).translate(0, .05, 0)
+]);
+// garment(kind, colour, pattern): a hanger and its little outfit; the group's origin is the top of the hook
+function garment(kind, col, pat = 'plain') {
+  const g = new THREE.Group(), body = new THREE.Group(); body.position.y = -.19; g.add(body);
+  const role = {b: gm(col, pat), t: gm('cream'), h: gm('blush'), g: mGold};
+  mesh(hangerGeo, mGold, 0, 0, 0, body);
+  for (const [geo, r, z] of KINDS[kind]) mesh(geo, role[r], 0, 0, z, body);
+  return g;
+}
+const hatGeo = new THREE.LatheGeometry([[.19, 0], [.33, -.02], [.34, 0], [.2, .04], [.18, .16], [.12, .195], [0, .2]].map(p => new THREE.Vector2(...p)), 20);
+function bunny(col, x, y, z, ry = 0) {
+  const b = new THREE.Group(), m = gm(col), sg = new THREE.SphereGeometry(1, 12, 8);
+  b.position.set(x, y, z); b.rotation.y = ry; room.add(b);
+  mesh(sg, m, 0, .18, 0, b).scale.set(.2, .18, .17);
+  mesh(sg, m, 0, .45, 0, b).scale.setScalar(.14);
+  for (const s of [-1, 1]) { const e = mesh(sg, m, s * .06, .66, 0, b); e.scale.set(.05, .16, .03); e.rotation.z = -s * .15; mesh(sg, mBlack, s * .05, .47, .125, b).scale.setScalar(.018); }
+}
+const folds = [], ibeads = [];
+const stack = (x, y, z, n, w = .45, d = .5, ry = 0) => { for (let j = 0; j < n; j++) folds.push([x, y + .04 + j * .075, z, [w, .07, d], PAL[Math.floor(R() * 6)], 0, ry + (R() - .5) * .15, 0]); };
+
+// the shell: terrazzo floor with a lavender arc, white ceiling, cream left wall, lavender back wall
+const terrazzoT = tex(512, 512, (c, s) => {
+  c.fillStyle = '#f4ece4'; c.fillRect(0, 0, s, s);
+  const cols = ['#c9a7e8', '#f6b9cc', '#ffe08a', '#bfe8d5', '#bcd8f4', '#cfc5bb'];
+  for (let i = 0; i < 650; i++) { c.fillStyle = cols[i % cols.length]; c.beginPath(); c.ellipse(R() * s, R() * s, 2 + R() * 4, 1.5 + R() * 3, R() * 3, 0, 7); c.fill(); }
+}, [5, 10]);
+mesh(new THREE.PlaneGeometry(2 * IW, ID), std({map: terrazzoT, roughness: .75}), 0, .012, -ID / 2, room).rotation.x = -PI / 2;
+mesh(new THREE.RingGeometry(3.3, 3.75, 48, 1, 0, PI * 1.3), mCarpet, 2.4, .02, -21, room).rotation.x = -PI / 2;
+mesh(new THREE.PlaneGeometry(2 * IW, ID), std({color: 0xf1e9e2, roughness: 1}), 0, IH, -ID / 2, room).rotation.x = PI / 2;
+mesh(new THREE.PlaneGeometry(ID, IH), mCream, -IW, IH / 2, -ID / 2, room).rotation.y = PI / 2;
+mesh(new THREE.PlaneGeometry(2 * IW, IH), mWall, 0, IH / 2, -ID, room);
+// the niche wall: a lavender panel with four arched niches over a cream pegboard
+mesh(wallGeo(ID - 2, IH, ND, [], NICHES.map(z => [z + 21, 1, 4, 5.2, .5])), mWall, NX + ND, 0, -21, room).rotation.y = -PI / 2;
+const pegT = tex(128, 128, (c, s) => { c.fillStyle = '#f7eee3'; c.fillRect(0, 0, s, s); c.fillStyle = 'rgba(120,100,90,.35)'; for (const [x, y] of [[.25, .25], [.75, .25], [.25, .75], [.75, .75]]) { c.beginPath(); c.arc(x * s, y * s, 6, 0, 7); c.fill(); } }, [57, 10.5]);
+mesh(new THREE.PlaneGeometry(ID - 2, IH), std({map: pegT, roughness: .9}), NX + ND + .01, IH / 2, -21, room).rotation.y = -PI / 2;
+const mLed = new THREE.MeshBasicMaterial({color: new THREE.Color(2.2, 1.7, 1.15)});
+const NICHE = [ // what hangs in each niche, matching the captions
+  [['ruffle', 'pink'], ['ruffle', 'butter'], ['smock', 'lilac', 'floral'], ['ruffle', 'mint'], ['smock', 'cream', 'floral']],
+  [['smock', 'pink', 'gingham'], ['tee', 'sky', 'stripe'], ['skirt', 'butter', 'gingham'], ['smock', 'mint', 'dots'], ['tee', 'pink', 'stripe']],
+  [['cardi', 'cream'], ['dungaree', 'sky'], ['cardi', 'lilac'], ['dungaree', 'butter'], ['cardi', 'mint']],
+  [['skirt', 'lilac', 'floral'], ['tee', 'butter', 'dots'], ['ruffle', 'peach'], ['smock', 'sky', 'gingham'], ['dungaree', 'cream']]
+];
+NICHES.forEach((z, k) => {
+  const p = new THREE.Path(); arch(p, 0, 1, 3.84, 5.12, .5, 'move'); // a warm LED tube just inside the opening
+  mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.getSpacedPoints(60).map(v => new THREE.Vector3(NX + .05, v.y, z + v.x))), 90, .035, 5), mLed, 0, 0, 0, room);
+  for (const q of archPts(0, .86, 4.55, 5.6, .3)) if (q.y > 1.2) ibeads.push([NX - .04, q.y, z + q.x]);
+  mesh(new THREE.BoxGeometry(.6, .07, 3.7), mCream, NX + .3, 4.45, z, room);
+  if (k === 3) [-1.1, -.35].forEach((o, i) => mesh(hatGeo, gm(['butter', 'sky'][i]), NX + .3, 4.5, z + o, room));
+  else { stack(NX + .32, 4.48, z - 1.15, 4); stack(NX + .32, 4.48, z - .4, 3); }
+  bunny(['pink', 'cream', 'lilac', 'mint'][k], NX + .3, 4.49, z + .9, -PI / 2);
+  mesh(new THREE.CylinderGeometry(.025, .025, 3.7, 8).rotateX(PI / 2), mGold, NX + .3, 4.05, z, room);
+  NICHE[k].forEach(([kind, col, pat], i) => {
+    const g = garment(kind, col, pat); g.position.set(NX + .3 - (i % 2) * .04, 4.1, z + (i - 2) * .7); g.rotation.y = -PI / 2 + (R() - .5) * .14; room.add(g);
+  });
+  for (const o of [-1.3, -.65]) for (const s of [-.07, .07]) folds.push([NX + .3, 1.05, z + o + s, [.24, .09, .11], PAL[(k + 1) % 6]]); // little shoes
+  bunny(['butter', 'sky', 'peach', 'pink'][k], NX + .3, 1, z + 1.2, -PI / 2 - .3);
+});
+// the low bench along the niche wall: drawers, and quilted leaf cushions between the niches
+const drawT = tex(512, 128, (c, w, h) => {
+  c.fillStyle = '#c9a7e8'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(80,50,120,.3)'; c.lineWidth = 4;
+  for (let i = 0; i < 4; i++) c.strokeRect(i * 128 + 6, 12, 116, h - 24);
+  c.fillStyle = '#e8c46a'; for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(i * 128 + 64, h / 2, 7, 0, 7); c.fill(); }
+}, [8, 1]);
+mesh(new THREE.BoxGeometry(1, .8, 30), [mWall, std({map: drawT, roughness: .7}), mWall, mWall, mWall, mWall], NX - .5, .4, -21.5, room);
+const quiltT = tex(128, 128, (c, s) => { c.fillStyle = '#fff'; c.fillRect(0, 0, s, s); c.strokeStyle = 'rgba(0,0,0,.16)'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, 0); c.lineTo(s, s); c.moveTo(s, 0); c.lineTo(0, s); c.stroke(); }, [5, 5]);
+const leafGeo = new THREE.ExtrudeGeometry(shp([[0, -.45], [.5, -.1, 0, .45], [-.5, -.1, 0, -.45]]), {depth: .12, bevelEnabled: true, bevelThickness: .06, bevelSize: .05, bevelSegments: 2, curveSegments: 10}).translate(0, 0, -.06);
+[[-14.5, '#bfe8d5'], [-21.5, '#f6b9cc'], [-28.5, '#ffe08a']].forEach(([z, col]) => {
+  const c = new THREE.Group(); c.position.set(NX - .3, 1.24, z); c.rotation.y = -PI / 2; room.add(c);
+  mesh(leafGeo, std({map: quiltT, color: col, roughness: .9}), 0, 0, 0, c).rotation.x = -.25;
+});
+// two glowing plaques between the niches
+for (const [z, text] of [[-14.5, 'DREAM BIG'], [-28.5, 'LITTLE ICONS']]) {
+  const t = tex(512, 160, (c, w, h) => {
+    c.fillStyle = '#fff6ea'; c.beginPath(); c.roundRect(4, 4, w - 8, h - 8, 70); c.fill();
+    c.strokeStyle = '#b98fd8'; c.lineWidth = 6; c.stroke();
+    c.fillStyle = '#8a5cb8'; c.font = '600 74px Fredoka, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, w / 2, h / 2 + 4);
+  });
+  mesh(new THREE.PlaneGeometry(2.3, .72), new THREE.MeshBasicMaterial({map: t, color: new THREE.Color(1.1, 1.1, 1.1)}), NX - .02, 4.9, z, room).rotation.y = -PI / 2;
+}
+// the left wall: a tall arched mirror and two round tables of folded sets and bucket hats
+mesh(new THREE.ShapeGeometry(archShape(0, 0, 2.7, 5.8), 16), mGold, -IW + .02, .3, -20.5, room).rotation.y = PI / 2;
+mesh(new THREE.ShapeGeometry(archShape(0, 0, 2.46, 5.6), 16), std({color: 0xe9ecf3, metalness: 1, roughness: .06}), -IW + .04, .4, -20.5, room).rotation.y = PI / 2;
+for (const z of [-12.5, -28.5]) {
+  mesh(new THREE.CylinderGeometry(1.05, 1.05, .08, 32), mCream, -5.6, .9, z, room);
+  mesh(new THREE.CylinderGeometry(.1, .28, .86, 12), mGold, -5.6, .43, z, room);
+  stack(-5.9, .94, z - .4, 3, .5, .45, .3); stack(-5.2, .94, z + .3, 4, .5, .45, -.2);
+  mesh(hatGeo, gm('mint'), -6.1, .94, z + .45, room); mesh(hatGeo, gm('pink'), -5.1, .94, z - .45, room);
+}
+// a black track with spot cans on the ceiling
+mesh(new THREE.BoxGeometry(.1, .06, 34), mBlack, 4, IH - .03, -21, room);
+for (let i = 0; i < 8; i++) {
+  const z = -6 - i * 4.3, c = mesh(new THREE.CylinderGeometry(.11, .09, .32, 12), mBlack, 4, IH - .22, z, room); c.rotation.z = .6;
+  ibeads.push([4 + Math.sin(.6) * .17, IH - .22 - Math.cos(.6) * .17, z, 1.2]);
+}
+// the back wall: a cream arch with the logo board, beads and a rail of dresses
+mesh(new THREE.ShapeGeometry(archShape(0, 0, 8, 6.2), 24), mCream, 0, 0, -ID + .02, room);
+for (const q of archPts(0, 0, 8.4, 6.4, .32)) if (q.y > .3) ibeads.push([q.x, q.y, -ID + .08]);
+mesh(new THREE.BoxGeometry(6.4, 1.75, .12), mBlack, 0, 4.5, -ID + .1, room);
+mesh(new THREE.PlaneGeometry(6.3, 1.7), mSign, 0, 4.5, -ID + .17, room);
+mesh(new THREE.CylinderGeometry(.025, .025, 5.4, 8).rotateZ(PI / 2), mGold, 0, 3.25, -ID + .7, room);
+[['ruffle', 'lilac'], ['smock', 'butter', 'gingham'], ['ruffle', 'pink'], ['tee', 'mint', 'stripe'], ['smock', 'sky', 'floral']].forEach(([kind, col, pat], i) => {
+  const g = garment(kind, col, pat); g.position.set((i - 2) * 1.05, 3.3, -ID + .7 + (i % 2) * .04); g.rotation.y = (R() - .5) * .14; room.add(g);
+});
+// the shop-front display windows get a rail of four outfits and a bunny each
+WINS.forEach(([x, y0], w) => {
+  mesh(new THREE.CylinderGeometry(.025, .025, 4.3, 8).rotateZ(PI / 2), mGold, x, y0 + 2.95, -.75, room);
+  [[['ruffle', 'pink'], ['smock', 'lilac', 'floral'], ['tee', 'sky', 'stripe'], ['ruffle', 'butter']],
+   [['dungaree', 'sky'], ['cardi', 'cream'], ['smock', 'pink', 'gingham'], ['skirt', 'lilac', 'floral']]][w].forEach(([kind, col, pat], i) => {
+    const g = garment(kind, col, pat); g.position.set(x + (i - 1.5) * 1.05, y0 + 3, -.75 + (i % 2) * .04); room.add(g);
+  });
+  bunny(w ? 'mint' : 'pink', x + (w ? -1.7 : 1.7), y0 + .2, -.45, w ? .4 : -.4);
+});
+const warmA = new THREE.PointLight(0xffd6a8, 0, 24, 1.3); warmA.position.set(3.5, 4.6, -13); scene.add(warmA);
+const warmB = warmA.clone(); warmB.position.z = -29; scene.add(warmB);
+bake(room);
+scene.add(many(new THREE.BoxGeometry(1, 1, 1), std({roughness: .9}), folds));
+scene.add(many(new THREE.SphereGeometry(.06, 8, 6), mBead, ibeads));
 const FRONT = new THREE.Vector3(0, 0, 6); // where the dua balloons tie up
 
 /* ---------- lights, post ---------- */
@@ -1030,7 +1224,15 @@ const KEYS = [
   [2.05, [0, 2.7, 10.5],  [0, 2.1, 0]],
   [2.75, [0, 2.5, 9],     [0, 2.3, 0]],
   [3.05, [0, 3, 4.2],     [0, 3, -10]],
-  [3.35, [0, 3.2, -3],    [0, 3, -20]]
+  [3.35, [0, 3.2, -3],    [0, 3, -20]],
+  [3.7,  [0, 3.2, -4],    [6, 3, -16]],
+  [3.98, [2.3, 3.05, -8], [8.6, 2.9, -11]],
+  // a slow walk along the niche wall, pausing at each niche while its caption shows
+  [4.09, [2.5, 3, -11], [8.6, 3, -11]], [4.19, [2.5, 3, -11], [8.6, 3, -11]],
+  [4.32, [2.5, 3, -18], [8.6, 3, -18]], [4.42, [2.5, 3, -18], [8.6, 3, -18]],
+  [4.55, [2.5, 3, -25], [8.6, 3, -25]], [4.65, [2.5, 3, -25], [8.6, 3, -25]],
+  [4.78, [2.5, 3, -32], [8.6, 3, -32]], [4.88, [2.5, 3, -32], [8.6, 3, -32]],
+  [5.15, [0, 3.3, -20],   [0, 3.1, -40]]
 ].map(([t, p, l, sh = 0]) => [t, V3(p), V3(l), sh]);
 let wantSh = 0;
 const want = new THREE.Vector3(), wantL = new THREE.Vector3(), look = new THREE.Vector3();
@@ -1080,6 +1282,7 @@ renderer.setAnimationLoop(() => {
   if (tall) {
     let b = sm(.85, 1.05, g) * (1 - sm(1.85, 2.05, g)); want.z += 13 * b; want.y += 1.4 * b; // the whole shop front on a narrow screen
     b = sm(1.85, 2.05, g) * (1 - sm(2.85, 3.05, g)); want.z += 3.5 * b; want.y += .5 * b; // both ribbon stands in view
+    b = sm(3.9, 4.05, g) * (1 - sm(4.88, 5.1, g)); want.x -= 1.3 * b; // a whole niche across a narrow screen
   }
   moon.position.copy(moonDir).multiplyScalar(1100); halo.position.copy(moon.position).multiplyScalar(1.01);
   const k = snap ? 1 : 1 - Math.exp(-dt * (S.reduced ? 12 : 3.2));
@@ -1100,6 +1303,7 @@ renderer.setAnimationLoop(() => {
   if (confMesh.visible) confetti(ct);
   const open = ct >= 0 ? sm(.6, 2, ct) : 0;
   for (const [d, s] of doors) d.position.x = s * (dw / 4 + open * (dw / 2 + .05));
+  warmA.intensity = warmB.intensity = 9 * sm(2.9, 3.4, g) * (1 - sm(5.3, 5.7, g));
   porch.intensity = 26 * sm(.8, 1.3, g) * (1 - sm(4.6, 5, g)) + 18 * sm(6.2, 6.6, g);
 
   // quality check comes before drawing: a resize clears the canvas, so doing it after would flash an empty frame
