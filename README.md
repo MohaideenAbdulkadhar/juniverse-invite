@@ -1,12 +1,12 @@
 # Juniverse — Grand Opening invitation
 
-A scroll-through 3D invitation to the grand opening of Juniverse, a kidswear shop for Korean-style and trending kids' clothes. The journey goes:
-- A pastel universe of stars and planets, then the shop front at dusk.
-- The guest cuts the ribbon and the glass doors slide open into a lavender boutique.
-- Verses for a blessed opening, then the two hosts, then a scratch card that reveals the opening day.
-- The map, then duas that float as balloons with each guest's name, then a balloon release into the night sky.
+A tap-through invitation, like a story, to the grand opening of Juniverse, a kidswear shop for Korean-style and trending kids' clothes. Guests tap right for the next page, left to go back, or swipe. The journey goes:
+- A satin cover with a ribbon and a gold crown seal. The guest taps the ribbon, the scissors snip it and gold sparks burst.
+- The shop front: the guest taps the doors, they swing open and the view walks inside.
+- A verse for entering, verses for a blessed opening, then the collection, one outfit per page.
+- The two hosts, a scratch card that reveals the opening day, the map, duas with each guest's name, and balloons in a lilac sky.
 
-The invitation is one static file, `index.html`, plus `logo.jpg`. three.js and the fonts load from public CDNs, so there is no build step.
+The invitation is one static file, `index.html`, plus `logo.jpg` and the photos in `img/`. The fonts load from Google Fonts, so there is no build step.
 
 Two more files handle the duas:
 - `api/duas.js` saves the guests' duas.
@@ -23,6 +23,10 @@ Open `index.html` and change the `CONFIG` block (search for `EDIT THE INVITATION
 - `tagline`
 
 The weekday, countdown and Google Calendar link are worked out from `start`.
+
+To add an outfit to the collection, put its photo in `img/` and add one line to `LOOKS`, just below `CONFIG`.
+
+If `img/02-shop-front.jpg` is replaced, the signboard (`.sign`) and the doors (`.doorway`, `.leaf`) must be re-measured to the new photo: their positions are percentages of that picture.
 
 ## Preview
 
