@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Juniverse Grand Opening</title>
-<meta name="description" content="You are invited to the grand opening of Juniverse, a boys' kidswear boutique of Korean and trending designs, on Friday 25 December 2026.">
+<meta name="description" content="You are invited to the grand opening of Juniverse, a boys' kidswear boutique of Korean and trending designs.">
 <meta name="claude:search" content="A tap-through grand opening invitation for Juniverse, a boys' kidswear boutique, built from photographs. Guests cut a lavender satin ribbon with a gold crown wax seal, watch gold sparks burst, see the shop doors swing open, step inside, scroll through the boys' collection outfit by outfit, read verses for a blessed opening, meet the two owners, scratch a gift tag to reveal the day, find the shop, leave a dua with their name, and watch it fly up as a balloon in a lilac sky.">
 <meta name="theme-color" content="#e9e0ef">
 <link rel="preload" as="image" href="img/01-satin.jpg">
@@ -79,7 +79,6 @@ input,textarea,.duas,.reader{user-select:text;-webkit-user-select:text}
 .cv .ar{font-size:clamp(17px,5cqw,22px);line-height:1.6}
 .cv .logo{width:min(46cqw,19cqh)}
 .cv h1{font:500 clamp(30px,10.5cqw,46px)/1 var(--serif);letter-spacing:.1em;text-transform:uppercase}
-.cv .date{font:500 11px/1.5 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink2)}
 .ribbon{position:absolute;z-index:2;left:0;right:0;top:var(--ry);height:var(--bw);margin-top:calc(var(--bw)/-2);border:0;padding:0;background:none;cursor:pointer}
 .band{position:absolute;top:calc(var(--bw)*.415);height:calc(var(--bw)*.205);width:50%;box-shadow:0 6px 14px rgba(59,36,84,.16);transition:transform 1s cubic-bezier(.6,0,.4,1) .85s,opacity .7s ease .95s}
 .band::before{content:"";position:absolute;inset:3px 0;border-top:1px dashed rgba(255,255,255,.55);border-bottom:1px dashed rgba(90,60,110,.22)}
@@ -274,7 +273,6 @@ html:not(.wait) .loader{opacity:0;visibility:hidden}
       <div class="logo rise" role="img" aria-label="Juniverse — Little icons, limitless style" style="--d:.8s"></div>
       <p class="eyebrow rise" style="--d:1.1s">You are invited to the</p>
       <h1 class="rise" style="--d:1.3s">Grand Opening</h1>
-      <p class="date rise" data-c="dateLine" style="--d:1.5s"></p>
     </div>
     <button class="ribbon rise" id="ribbon" type="button" aria-label="Cut the ribbon to open the invitation" style="--d:1.8s">
       <i class="band l"></i><i class="band r"></i><i class="bow"></i>
@@ -465,7 +463,6 @@ const weekday = fmt(st, {weekday: 'long'}), dateLong = fmt(st, {day: 'numeric', 
 const t12 = d => fmt(d, {hour: 'numeric', minute: '2-digit', hour12: true}, 'en-US');
 const D = {...CONFIG, weekday, dateLong, owner1: CONFIG.owners[0], owner2: CONFIG.owners[1],
   ownersLine: CONFIG.owners.join(' & '), timeRange: `${t12(st)} – ${t12(en)}`,
-  dateLine: `${weekday} · ${fmt(st, {day: 'numeric', month: 'long'})} · ${t12(st).replace(':00', '')}`,
   dayTime: `${weekday} ${fmt(st, {day: 'numeric', month: 'long'})}\n${t12(st)} – ${t12(en)}`};
 $$('[data-c]').forEach(e => { e.textContent = D[e.dataset.c] ?? ''; if (!e.textContent && e.matches('p')) e.hidden = true; });
 const place = [CONFIG.venue, CONFIG.address].filter(Boolean).join(', ');
