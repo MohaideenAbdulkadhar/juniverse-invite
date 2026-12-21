@@ -521,7 +521,7 @@ const coll = $('#collection'), rail = $('#rail'), cbg = $('#cbg'), lookN = $('#l
 const two = n => String(n).padStart(2, '0');
 const panels = LOOKS.map(([f, name, note], i) => {
   const p = tpl.cloneNode(true), img = p.querySelector('.photo');
-  img.src = `img/${f}.jpg`; if (i > 1) img.loading = 'lazy';
+  img.src = `img/${f}.jpg`; // all load early at low priority: guests reach them after the cover, shop and inside pages
   img.alt = name; p.querySelector('h2').textContent = name; p.querySelector('.note').textContent = note;
   rail.lastElementChild.before(p); return p;
 });
