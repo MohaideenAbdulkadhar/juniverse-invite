@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Juniverse Grand Opening</title>
 <meta name="description" content="You are invited to the grand opening of Juniverse, a boys' kidswear boutique of Korean and trending designs.">
-<meta name="claude:search" content="A tap-through grand opening invitation for Juniverse, a boys' kidswear boutique, built from photographs. Guests cut a lavender satin ribbon with a gold crown wax seal, watch gold sparks burst, see the shop doors swing open, step inside, scroll through the boys' collection outfit by outfit, read verses for a blessed opening, meet the two owners, scratch a gift tag to reveal the day, find the shop, leave a dua with their name, and watch it fly up as a balloon in a lilac sky.">
+<meta name="claude:search" content="A scrolling grand opening invitation for Juniverse, a boys' kidswear boutique, built from photographs. Guests cut a lavender satin ribbon with a gold crown wax seal, watch gold sparks burst, see the shop doors swing open, step inside, tap through the boys' collection outfit by outfit, read verses for a blessed opening, meet the two owners, scratch a gift tag to reveal the day, find the shop, leave a dua with their name, and watch it fly up as a balloon in a lilac sky.">
 <meta name="theme-color" content="#e9e0ef">
 <link rel="preload" as="image" href="img/01-satin.jpg">
 <link rel="preload" as="image" href="img/10-seal.jpg">
@@ -26,13 +26,15 @@ button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 /* the phone-shaped stage: full screen on phones, a card on bigger screens */
-#app{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;overflow:clip;container-type:size;background:#efe6f3;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#app{position:relative;width:100vw;height:100vh;height:100dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y proximity;scrollbar-width:none;container-type:size;background:#efe6f3;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 @media (min-width:640px) and (min-height:620px){#app{width:min(440px,100vw - 40px);height:min(930px,100dvh - 40px);border-radius:34px;box-shadow:0 0 0 1px rgba(255,255,255,.6),0 40px 110px rgba(59,36,84,.35)}}
+#app::-webkit-scrollbar{display:none}
+#app:not(.opened){overflow-y:hidden} /* the ribbon opens the way */
 input,textarea,.duas,.reader{user-select:text;-webkit-user-select:text}
 
 /* pages */
-.pg{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s;overflow:hidden;overflow:clip}
-.pg.on{opacity:1;visibility:visible;transition:opacity .9s ease}
+.pg{position:relative;height:100cqh;overflow:hidden;overflow:clip;scroll-snap-align:start}
+.pg:has(>.scroll){height:auto;min-height:100cqh}
 .bg{position:absolute;inset:0;background:var(--img) center/cover}
 .pg.on .kb{animation:kb 18s ease-out both}
 @keyframes kb{from{transform:scale(1.12)}to{transform:scale(1.01)}}
@@ -47,7 +49,7 @@ input,textarea,.duas,.reader{user-select:text;-webkit-user-select:text}
 .cite{display:block;margin-top:6px;font:500 10px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
 .orn{display:block;width:96px;height:9px;margin:12px auto;background:radial-gradient(circle,var(--gold) 0 2.5px,transparent 3px) center/9px 9px no-repeat,linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
 .card{position:relative;background:rgba(252,249,254,.93);border-radius:22px;padding:26px 22px;text-align:center;box-shadow:inset 0 0 0 1px var(--line),inset 0 0 0 7px rgba(252,249,254,.93),inset 0 0 0 8px rgba(168,129,63,.3),0 24px 60px rgba(59,36,84,.2)}
-.scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:calc(54px + env(safe-area-inset-top)) 18px 84px;display:flex;flex-direction:column;justify-content:safe center;gap:14px;scrollbar-width:none}
+.scroll{position:relative;min-height:100cqh;padding:calc(40px + env(safe-area-inset-top)) 18px calc(44px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:99px;border:0;background:var(--ink);color:#fbf8fd;font:500 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(59,36,84,.25)}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold)}
 .btn:disabled{opacity:.6}
@@ -55,21 +57,14 @@ input,textarea,.duas,.reader{user-select:text;-webkit-user-select:text}
 .lead{font:italic 500 18px/1.45 var(--serif);color:var(--ink2)}
 .logo{width:100%;aspect-ratio:556/428;background:var(--logo) center/contain no-repeat}
 
-/* story chrome: progress bars and arrows */
-.bars{position:absolute;z-index:30;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:4px;pointer-events:none;opacity:0;transition:opacity .8s}
+/* the collection's progress bars */
+.bars{position:absolute;z-index:3;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:4px;pointer-events:none}
 .bars i{flex:1;height:2.5px;border-radius:2px;background:rgba(59,36,84,.16);overflow:hidden}
 .bars b{display:block;height:100%;width:0;background:var(--ink)}
 .bars i.done b{width:100%}
-.bars i.run b{animation:fill 4.5s linear forwards}
-.hold .bars i.run b{animation-play-state:paused}
+.bars i.run b{animation:fill 4.5s linear forwards paused}
+.playing:not(.hold) .bars i.run b{animation-play-state:running}
 @keyframes fill{to{width:100%}}
-.arrow{position:absolute;z-index:30;bottom:calc(18px + env(safe-area-inset-bottom));width:42px;height:42px;border-radius:50%;border:0;padding:0;cursor:pointer;background:rgba(252,249,254,.82);box-shadow:inset 0 0 0 1px var(--line),0 6px 18px rgba(59,36,84,.18);opacity:0;pointer-events:none;transition:opacity .8s}
-.arrow::before{content:"";position:absolute;inset:0;margin:auto;width:9px;height:9px;border:solid var(--ink);border-width:0 1.6px 1.6px 0;transform:translateX(-2px) rotate(-45deg)}
-.arrow.prev{left:16px}.arrow.prev::before{transform:translateX(2px) rotate(135deg)}
-.arrow.next{right:16px}
-.opened .bars,.opened .arrow{opacity:1;pointer-events:auto}
-.opened .bars{pointer-events:none}
-.first .arrow.prev,.last .arrow.next{opacity:0;pointer-events:none}
 
 /* 1 · the cover: satin, a gold arch and the ribbon */
 .cover{--bw:clamp(140px,min(46cqw,24cqh),210px);--ry:64%}
@@ -138,12 +133,12 @@ input,textarea,.duas,.reader{user-select:text;-webkit-user-select:text}
 .go .scene{transform:scale(3.4);transition:transform 1.6s cubic-bezier(.65,0,.35,1)}
 .stop{position:absolute;left:0;right:0;top:0;padding:calc(30px + env(safe-area-inset-top)) 20px 50px;text-align:center;background:linear-gradient(rgba(250,246,252,.88),rgba(250,246,252,.55) 60%,transparent)}
 .stop h2{font:italic 500 clamp(24px,7.4cqw,32px)/1.15 var(--serif);margin-top:6px}
-.sbot{position:absolute;left:0;right:0;bottom:calc(78px + env(safe-area-inset-bottom));display:flex;justify-content:center;transition:opacity .4s}
+.sbot{position:absolute;left:0;right:0;bottom:calc(44px + env(safe-area-inset-bottom));display:flex;justify-content:center;transition:opacity .4s}
 .pill{padding:12px 20px;border-radius:99px;background:rgba(252,249,254,.9);box-shadow:inset 0 0 0 1px var(--line),0 10px 30px rgba(59,36,84,.2);font:500 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--ink)}
 .open .sbot,.open .stop{animation:none!important;opacity:0}
 
 /* photo pages with a card at the bottom */
-.low{position:absolute;left:14px;right:14px;bottom:calc(74px + env(safe-area-inset-bottom))}
+.low{position:absolute;left:14px;right:14px;bottom:calc(30px + env(safe-area-inset-bottom))}
 .inside.on .bg{animation:pan 20s ease-out both,lights 2.6s ease-out .3s both}
 @keyframes lights{0%,30%{filter:brightness(.5) saturate(.7)}36%{filter:brightness(1.02)}42%{filter:brightness(.62) saturate(.8)}50%,100%{filter:none}}
 @keyframes pan{from{transform:scale(1.28)}to{transform:scale(1.08) translateX(-2%)}}
@@ -151,15 +146,16 @@ input,textarea,.duas,.reader{user-select:text;-webkit-user-select:text}
 /* the collection: one page that scrolls, outfit by outfit */
 .collection{background:#ebe4ed}
 .cbg{position:absolute;inset:-40px;background:var(--img) center/cover;filter:blur(26px) saturate(1.05);transition:background-image .8s}
-.rail{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;background:linear-gradient(rgba(240,234,243,0) 80%,rgba(240,234,243,.9) 93%)} /* stays put while the outfits scroll over it */
-.rail::-webkit-scrollbar{display:none}
-.lk{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;view-timeline:--lk}
-.ph{position:absolute;inset:0;pointer-events:none}
-.lk .photo{-webkit-user-drag:none;position:absolute;left:50%;top:47%;max-width:100%;max-height:80%;translate:-50% -50%;transform-origin:50% 8%;scale:.95;transition:scale 1.6s cubic-bezier(.2,.7,.2,1);
+.stage{position:absolute;inset:0;touch-action:pan-y;cursor:pointer}
+.lk{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
+.lk.in{opacity:1;visibility:visible;transition:opacity .8s ease}
+.lk::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(rgba(240,234,243,0),rgba(240,234,243,.9) 60%);pointer-events:none}
+.lk .photo{pointer-events:none;-webkit-user-drag:none;position:absolute;left:50%;top:47%;max-width:100%;max-height:80%;translate:-50% -50%;transform-origin:50% 8%;
   -webkit-mask:linear-gradient(transparent,#000 6%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;
   mask:linear-gradient(transparent,#000 6%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
-.on .lk.in .photo{scale:1;animation:sway 4.2s ease-in-out 1.2s infinite alternate}
-@keyframes sway{from{rotate:-.7deg}to{rotate:.7deg}}
+.on .lk.in .photo{animation:hang 1.3s cubic-bezier(.2,.7,.2,1) both,sway 4.2s ease-in-out 1.3s infinite alternate}
+@keyframes hang{from{opacity:0;transform:translateY(-2%) rotate(2.5deg)}to{opacity:1;transform:rotate(-.7deg)}}
+@keyframes sway{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
 .lbot{position:absolute;z-index:1;left:56px;right:56px;bottom:calc(16px + env(safe-area-inset-bottom));text-align:center}
 .lbot h2{font:500 clamp(26px,8cqw,34px)/1.05 var(--serif);text-wrap:balance}
 .lbot .note{font:400 13px/1.4 var(--sans);letter-spacing:.04em;color:var(--ink2)}
@@ -173,18 +169,21 @@ input,textarea,.duas,.reader{user-select:text;-webkit-user-select:text}
 .ltop{position:absolute;z-index:2;left:0;right:0;top:0;padding:calc(28px + env(safe-area-inset-top)) 20px 0;display:flex;justify-content:space-between;align-items:baseline;pointer-events:none}
 .ltop .n{font:500 11px/1 var(--sans);letter-spacing:.2em;color:var(--ink2);margin-left:auto;font-variant-numeric:tabular-nums}
 .skip{pointer-events:auto;margin-left:12px;padding:7px 12px;border:0;border-radius:99px;background:rgba(252,249,254,.85);box-shadow:inset 0 0 0 1px var(--line);font:500 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink);cursor:pointer}
-.cue{position:absolute;z-index:2;right:12px;top:50%;margin:-56px 0 0;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+.cue{position:absolute;z-index:4;right:10px;top:50%;margin:-84px 0 0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 7px;border-radius:99px;background:rgba(252,249,254,.82);box-shadow:inset 0 0 0 1px var(--line),0 6px 16px rgba(59,36,84,.15);pointer-events:none}
 .cue span{writing-mode:vertical-rl;font:500 9px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--ink2)}
 .cue i{width:1px;height:44px;background:linear-gradient(var(--gold),var(--gold)) 0 -44px/1px 44px no-repeat,rgba(168,129,63,.25);animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{to{background-position:0 44px,0 0}}
-.cue span,.cue i{transition:opacity .5s}
-.moved .cue span,.moved .cue i{opacity:0}
-/* while scrolling, each photo sits a layer deeper than its caption and settles as it arrives */
+.moved .cue{visibility:hidden}
+.cue.tap i{width:9px;height:9px;border-radius:50%;background:var(--gold);animation:tapdot 1.6s ease-in-out infinite}
+@keyframes tapdot{50%{scale:1.6;opacity:.4}}
+/* while the page scrolls, each photo drifts a little slower than its page */
 @media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
-  .ph{animation:deep linear both;animation-timeline:view();animation-range:cover}
-  @keyframes deep{from{translate:0 -30%;scale:.84;opacity:.25}50%{translate:none;scale:1;opacity:1}to{translate:0 30%;scale:.84;opacity:.25}}
-  .lbot{animation:cap linear both;animation-timeline:--lk;animation-range:cover}
-  @keyframes cap{from{transform:translateY(70px);opacity:0}38%,62%{transform:none;opacity:1}to{transform:translateY(-70px);opacity:0}}
+  .pg{view-timeline:--pg}
+  .bg{inset:-10% 0;animation:par linear both;animation-timeline:--pg}
+  .pg.on .kb{animation:kb 18s ease-out both,par linear both;animation-timeline:auto,--pg}
+  .inside.on .bg{animation:pan 20s ease-out both,lights 2.6s ease-out .3s both,par linear both;animation-timeline:auto,auto,--pg}
+  .finale.on .bg{animation:drift 22s ease-out both,par linear both;animation-timeline:auto,--pg}
+  @keyframes par{from{translate:0 -7%}to{translate:0 7%}}
 }}
 
 /* hosts, day, duas */
@@ -244,7 +243,7 @@ textarea.field{min-height:96px}
 .bl s{width:1px;height:30px;background:rgba(59,36,84,.35)}
 .bl b{max-width:84px;padding:4px 8px;border-radius:7px;background:rgba(252,249,254,.92);box-shadow:inset 0 0 0 1px var(--line),0 4px 10px rgba(59,36,84,.15);font:italic 500 13px/1.1 var(--serif);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bl.me i{width:64px;height:76px;box-shadow:inset -5px -8px 14px rgba(59,36,84,.1),0 0 0 2px rgba(216,189,133,.9),0 0 24px rgba(216,189,133,.7)}
-.skyhint{position:absolute;z-index:2;left:50%;translate:-50% 0;bottom:calc(76px + env(safe-area-inset-bottom));white-space:nowrap}
+.skyhint{position:absolute;z-index:2;left:50%;translate:-50% 0;bottom:calc(28px + env(safe-area-inset-bottom));white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.bl{bottom:var(--y)}}
 
 /* loading */
@@ -260,8 +259,7 @@ html:not(.wait) .loader{opacity:0;visibility:hidden}
 <body>
 <div class="loader" role="status"><p>Juniverse</p></div>
 
-<div id="app" class="first">
-  <div class="bars" id="bars" aria-hidden="true"></div>
+<div id="app">
 
   <section class="pg cover on" id="cover" aria-label="Invitation">
     <div class="bg kb" style="--img:url(img/01-satin.jpg)"></div>
@@ -299,6 +297,7 @@ html:not(.wait) .loader{opacity:0;visibility:hidden}
   <section class="pg inside" id="inside" aria-label="Step inside">
     <div class="bg" style="--img:url(img/03-inside.jpg)"></div>
     <div class="dust" data-n="16"></div>
+    <p class="cue rise" style="--d:2.6s" aria-hidden="true"><span>Scroll</span><i></i></p>
     <div class="low card rise" style="--d:1.4s">
       <p class="eyebrow">Bismillah, step inside</p>
       <p class="ar" lang="ar" dir="rtl" style="margin-top:8px">وَقُل رَّبِّ أَدْخِلْنِي مُدْخَلَ صِدْقٍ وَأَخْرِجْنِي مُخْرَجَ صِدْقٍ</p>
@@ -324,13 +323,14 @@ html:not(.wait) .loader{opacity:0;visibility:hidden}
 
   <section class="pg collection" id="collection" aria-label="The Collection">
     <div class="cbg" id="cbg"></div>
-    <div class="rail notap" id="rail">
+    <div class="stage" id="stage">
       <div class="lk end"><div class="lbot"><p class="eyebrow">And so much more</p><h2>See it all on opening day</h2><span class="rule"></span><button class="btn" type="button" id="meet">Meet the owners</button></div></div>
     </div>
+    <div class="bars" id="bars" aria-hidden="true"></div>
     <div class="ltop rise" style="--d:.4s"><p class="eyebrow">The Collection</p><p class="n" id="lookN"></p><button class="skip" type="button">Skip ›</button></div>
-    <p class="cue rise" style="--d:1.6s" aria-hidden="true"><span>Scroll</span><i></i></p>
+    <p class="cue tap rise" style="--d:1.6s" aria-hidden="true"><span>Tap for next</span><i></i></p>
   </section>
-  <template id="look"><div class="lk"><div class="ph"><img class="photo" alt="" draggable="false" decoding="async" fetchpriority="low"></div><div class="lbot"><h2></h2><span class="rule"></span><p class="note"></p></div></div></template>
+  <template id="look"><div class="lk"><img class="photo" alt="" draggable="false" decoding="async" fetchpriority="low"><div class="lbot"><h2></h2><span class="rule"></span><p class="note"></p></div></div></template>
 
   <section class="pg" id="hosts" aria-label="Your hosts">
     <div class="bg kb" style="--img:url(img/25-niche.jpg)"></div>
@@ -412,8 +412,6 @@ html:not(.wait) .loader{opacity:0;visibility:hidden}
   </section>
 
   <canvas id="sparks" aria-hidden="true"></canvas>
-  <button class="arrow prev" id="prev" type="button" aria-label="Previous page"></button>
-  <button class="arrow next" id="next" type="button" aria-label="Next page"></button>
 </div>
 
 <dialog class="reader" id="reader" aria-labelledby="readT">
@@ -513,80 +511,72 @@ key('img/10-seal.jpg', 0, 0, im => {
 for (const d of $$('.dust')) d.innerHTML = Array.from({length: +d.dataset.n}, (_, i) =>
   `<i style="--x:${(i * 37 + 7) % 100}%;--s:${4 + i % 3 * 2}px;--t:${10 + i % 5 * 2.4}s;--dl:${-i * 1.7}s;--c:${['#d8bd85', '#f1c6d2', '#c9a052', '#d9c7ef'][i % 4]}"></i>`).join('');
 
-/* the collection: scroll through the outfits */
-const coll = $('#collection'), rail = $('#rail'), cbg = $('#cbg'), lookN = $('#lookN'), tpl = $('#look').content.firstElementChild;
-const two = n => String(n).padStart(2, '0');
-const panels = LOOKS.map(([f, name, note], i) => {
-  const p = tpl.cloneNode(true), img = p.querySelector('.photo');
-  img.src = `img/${f}.jpg`; // all load early at low priority: guests reach them after the cover, shop and inside pages
-  img.alt = name; p.querySelector('h2').textContent = name; p.querySelector('.note').textContent = note;
-  rail.lastElementChild.before(p); return p;
-});
-cbg.style.setProperty('--img', `url(img/${LOOKS[0][0]}.jpg)`);
-const seen = new IntersectionObserver(es => { for (const e of es) {
-  const here = e.intersectionRatio >= .55, i = panels.indexOf(e.target);
-  e.target.classList.toggle('in', here);
-  if (!here) continue;
-  lookN.textContent = i < 0 ? '' : `${two(i + 1)} / ${two(LOOKS.length)}`;
-  cbg.style.setProperty('--img', `url(img/${i < 0 ? '25-niche' : LOOKS[i][0]}.jpg)`); // the soft-focus wall behind follows the outfit
-  coll.classList.toggle('moved', i !== 0);
-} }, {root: rail, threshold: [0, .55, 1]});
-[...rail.children].forEach(p => seen.observe(p));
-// the arrow, a swipe or a key moves one outfit; past the last one it goes on to the owners
-const step = d => {
-  const to = rail.scrollTop + d * rail.clientHeight;
-  if (to < -2 || to > rail.scrollHeight - rail.clientHeight + 2) return false;
-  rail.scrollBy({top: d * rail.clientHeight, behavior: S.reduced ? 'auto' : 'smooth'}); return true;
-};
+/* the pages scroll; each one comes alive while it is on screen */
+const app = $('#app'), pages = $$('.pg'), cover = $('#cover'), shop = $('#shop'), coll = $('#collection'), hosts = $('#hosts'), finale = $('#finale');
+let opened = false, busy = false;
+const go = (el, now) => app.scrollTo({top: el.offsetTop, behavior: now || S.reduced ? 'instant' : 'smooth'});
+const watch = new IntersectionObserver(es => { for (const e of es) {
+  const p = e.target, k = e.intersectionRatio;
+  if (k >= .35 && !p.classList.contains('on')) {
+    p.classList.add('on');
+    if (p.id === 'duas') loadDuas();
+    if (p.id === 'day' && S.reduced) reveal();
+  }
+  if (!e.isIntersecting) { p.classList.remove('on'); if (p === shop) shop.classList.remove('open', 'go'); }
+  if (p === coll) coll.classList.toggle('playing', k >= .6);
+} }, {root: app, threshold: [0, .35, .6, 1]});
+pages.forEach(p => watch.observe(p));
+// before the ribbon is cut, a tap or a swipe anywhere on the cover cuts it
+app.addEventListener('click', e => { if (!opened && !e.target.closest('a,button')) cutRibbon(); if (e.target.closest('.skip,#meet')) go(hosts); });
+for (const t of ['wheel', 'touchmove']) app.addEventListener(t, () => { if (!opened) cutRibbon(); }, {passive: true});
 
-/* the story: tap right for next, left for back, or swipe */
-const app = $('#app'), pages = $$('.pg'), cover = $('#cover'), shop = $('#shop');
-$('#bars').innerHTML = pages.map(() => '<i><b></b></i>').join('');
+/* the collection: tap right for the next look, left to go back, or swipe; hold to pause */
+const stage = $('#stage'), cbg = $('#cbg'), lookN = $('#lookN'), tpl = $('#look').content.firstElementChild, two = n => String(n).padStart(2, '0');
+LOOKS.forEach(([f, name, note]) => {
+  const p = tpl.cloneNode(true), img = p.querySelector('.photo');
+  img.src = `img/${f}.jpg`; img.alt = name;
+  p.querySelector('h2').textContent = name; p.querySelector('.note').textContent = note;
+  stage.lastElementChild.before(p);
+});
+const slides = [...stage.children];
+$('#bars').innerHTML = LOOKS.map(() => '<i><b></b></i>').join('');
 const segs = [...$('#bars').children];
-let cur = 0, opened = false, busy = false;
-function show(i) {
-  i = Math.max(0, Math.min(pages.length - 1, i));
-  if (i === cur || busy) return;
-  pages[cur].classList.remove('on');
-  const to = pages[i], back = i < cur; cur = i;
-  if (to === coll) rail.scrollTop = back ? rail.scrollHeight : 0;
-  if (to === shop) shop.classList.remove('open', 'go');
-  to.classList.add('on');
-  segs.forEach((s, k) => { s.className = k < i ? 'done' : ''; });
-  void segs[i].offsetWidth;
-  segs[i].className = to.hasAttribute('data-auto') && !S.reduced ? 'run' : 'done';
-  app.classList.toggle('first', i === 0); app.classList.toggle('last', i === pages.length - 1);
-  if (to.id === 'duas') loadDuas();
-  if (to.id === 'day' && S.reduced) reveal();
+let li = -1;
+function look(i) {
+  if (i < 0 || i >= slides.length || i === li) return false;
+  slides[li]?.classList.remove('in'); slides[i].classList.add('in'); li = i;
+  segs.forEach((g, k) => { g.className = k < i ? 'done' : ''; });
+  if (segs[i]) { void segs[i].offsetWidth; segs[i].className = S.reduced ? 'done' : 'run'; }
+  lookN.textContent = i < LOOKS.length ? `${two(i + 1)} / ${two(LOOKS.length)}` : '';
+  cbg.style.setProperty('--img', `url(img/${i < LOOKS.length ? LOOKS[i][0] : '25-niche'}.jpg)`); // the soft-focus wall behind follows the outfit
+  coll.classList.toggle('moved', i > 0);
+  return true;
 }
-segs.forEach((s, k) => s.addEventListener('animationend', () => { if (k === cur) next(); }));
-const next = () => !opened ? cutRibbon() : pages[cur] === shop ? openDoors() : pages[cur] === coll && step(1) || show(cur + 1);
-const prev = () => pages[cur] === coll && step(-1) || show(cur - 1);
-$('#next').addEventListener('click', next);
-app.addEventListener('click', e => { if (e.target.closest('.skip,#meet')) show(pages.indexOf($('#hosts'))); }); $('#prev').addEventListener('click', prev);
+look(0);
+segs.forEach((g, k) => g.addEventListener('animationend', () => { if (k === li) look(li + 1); }));
+const fwd = () => look(li + 1) || go(hosts), back = () => look(li - 1);
 let down = null, swiped = false;
-app.addEventListener('pointerdown', e => { swiped = false; down = {x: e.clientX, y: e.clientY, t: Date.now(), el: e.target}; app.classList.add('hold'); });
-addEventListener('pointercancel', () => { down = null; app.classList.remove('hold'); });
-addEventListener('pointerup', e => {
-  app.classList.remove('hold');
+stage.addEventListener('pointerdown', e => { swiped = false; down = {x: e.clientX, y: e.clientY, t: Date.now()}; coll.classList.add('hold'); });
+addEventListener('pointercancel', () => { down = null; coll.classList.remove('hold'); });
+addEventListener('pointerup', () => coll.classList.remove('hold'));
+stage.addEventListener('pointerup', e => {
   if (!down) return;
   const dx = e.clientX - down.x, dy = e.clientY - down.y;
   down.long = Date.now() - down.t > 450;
-  swiped = Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3 && !down.el.closest('canvas,input,textarea,dialog');
-  if (swiped) dx < 0 ? next() : prev();
+  swiped = Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3;
+  if (swiped) dx < 0 ? fwd() : back();
 });
-app.addEventListener('click', e => {
+stage.addEventListener('click', e => {
   if (swiped) { swiped = false; return; }
-  if (down?.long) return; // a long press only paused the collection
-  if (e.target.closest('a,button,input,textarea,label,canvas,.notap')) return;
-  if (!opened) return cutRibbon();
-  const r = app.getBoundingClientRect();
-  e.clientX - r.left < r.width * .28 ? prev() : next();
+  const long = down?.long; down = null;
+  if (long || e.target.closest('a,button')) return; // a long press only paused the collection
+  const r = stage.getBoundingClientRect();
+  e.clientX - r.left < r.width * .28 ? back() : fwd();
 });
 addEventListener('keydown', e => {
-  if (e.target.closest?.('input,textarea,dialog')) return;
-  if (e.key === 'ArrowRight') next();
-  if (e.key === 'ArrowLeft') prev();
+  if (!coll.classList.contains('playing') || e.target.closest?.('input,textarea,dialog')) return;
+  if (e.key === 'ArrowRight') fwd();
+  if (e.key === 'ArrowLeft') back();
 });
 
 /* the ribbon: scissors glide in, snip, the satin parts and gold sparks fly */
@@ -617,7 +607,7 @@ function cutRibbon() {
   const c = [b.left + b.width / 2 - a.left, b.top + b.height / 2 - a.top], t = [h.left + h.width / 2 - a.left, h.top + h.height / 2 - a.top];
   setTimeout(() => burst([[c, 150, 7.5, 0], [[t[0] - a.width * .2, t[1] - 30], 60, 5, 380], [[t[0] + a.width * .22, t[1] - 10], 60, 5, 700], [[t[0], t[1] - 60], 70, 5.5, 1050]]), S.reduced ? 0 : 820);
   setTimeout(() => app.classList.add('opened'), S.reduced ? 0 : 1600);
-  setTimeout(() => { if (cur === 0) show(1); }, S.reduced ? 500 : 3400);
+  setTimeout(() => { if (app.scrollTop < 10) go(shop); }, S.reduced ? 500 : 3400);
 }
 $('#ribbon').addEventListener('click', cutRibbon);
 
@@ -626,12 +616,12 @@ function openDoors() {
   if (busy) return; busy = true;
   shop.classList.add('open');
   setTimeout(() => shop.classList.add('go'), S.reduced ? 0 : 900);
-  setTimeout(() => { busy = false; show(cur + 1); }, S.reduced ? 300 : 2000);
+  setTimeout(() => { busy = false; go($('#inside')); }, S.reduced ? 300 : 2000);
 }
 $('#doors').addEventListener('click', openDoors);
 
 $('#again').addEventListener('click', () => {
-  opened = false; cover.classList.remove('cut'); app.classList.remove('opened'); show(0);
+  opened = false; cover.classList.remove('cut'); app.classList.remove('opened'); look(0); go(cover, true);
 });
 
 /* opening day: scratch the foil to reveal the date */
@@ -747,7 +737,7 @@ $('#duaForm').addEventListener('submit', async e => {
     if (!r.ok) throw 0;
     sent.unshift(d = await r.json()); duaWa.hidden = true;
     dstat.textContent = `JazakAllahu khairan, ${d.name}. Watch your balloon fly!`;
-    setTimeout(() => { if (pages[cur].id === 'duas') show(pages.indexOf($('#finale'))); }, 1600);
+    setTimeout(() => go(finale), 1600);
   } catch {
     local = [d, ...local].slice(0, 12); try { localStorage.setItem(KEY, JSON.stringify(local)); } catch {}
     duaWa.href = wa(`A dua for Juniverse:\n${text}\n${name}`); duaWa.hidden = false;
@@ -763,7 +753,7 @@ addEventListener('load', () => { for (const f of ['02-shop-front', '03-inside', 
 
 /* test hook: ?p=5 opens straight at that page */
 const at = parseInt(new URLSearchParams(location.search).get('p'));
-if (at > 0) { opened = true; cover.classList.add('cut'); app.classList.add('opened'); ready(); show(at); }
+if (at > 0) { opened = true; cover.classList.add('cut'); app.classList.add('opened'); ready(); requestAnimationFrame(() => go(pages[at], true)); }
 }
 </script>
 </body>
