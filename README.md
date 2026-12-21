@@ -1,10 +1,10 @@
 # Juniverse — Grand Opening invitation
 
-A tap-through invitation, like a story, to the grand opening of Juniverse, a kidswear shop for Korean-style and trending kids' clothes. Guests tap right for the next page, left to go back, or swipe. The journey goes:
+A tap-through invitation, like a story, to the grand opening of Juniverse, a boys' kidswear shop for Korean-style and trending clothes. Guests tap right for the next page, left to go back, or swipe. The journey goes:
 - A satin cover with a ribbon and a gold crown seal. The guest taps the ribbon, the scissors snip it and gold sparks burst.
 - The shop front: the guest taps the doors, they swing open and the view walks inside.
-- A verse for entering, verses for a blessed opening, then the collection, one outfit per page.
-- The two hosts, a scratch card that reveals the opening day, the map, duas with each guest's name, and balloons in a lilac sky.
+- A verse for entering, verses for a blessed opening, then the collection, which scrolls outfit by outfit (Skip jumps past it).
+- The two hosts, a scratch card that reveals the opening day, the map, a dua form, and the duas rising as balloons with each guest's name in a lilac sky.
 
 The invitation is one static file, `index.html`, plus `logo.jpg` and the photos in `img/`. The fonts load from Google Fonts, so there is no build step.
 
